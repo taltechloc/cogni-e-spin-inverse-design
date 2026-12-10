@@ -1,7 +1,7 @@
 """Download the latest electrospinning-data.org release and extract the Ziabari et al. (2010) PVA subset.
 
 Usage:
-    python scripts/fetch_esd_data.py [--out main/data] [--version-id ID]
+    python scripts/fetch_esd_data.py [--out data] [--version-id ID]
 
 Outputs (in --out):
     esd_<version>_full.csv          full platform release, unmodified
@@ -49,7 +49,7 @@ def sha256(path: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default="main/data", type=Path)
+    ap.add_argument("--out", default="data", type=Path)
     ap.add_argument("--version-id", type=int, default=None, help="platform version id (default: latest)")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)

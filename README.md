@@ -16,43 +16,27 @@ The framework relies on a two-stage approach:
 
 ### Prerequisites
 
-Ensure you have Python (version 3.8 or higher) installed. Using a virtual environment is strongly recommended to manage dependencies.
-
-### Step 1: Clone the Repository
-
-The package is hosted under the larger project name but is installed as `eSpinID`.
+Python 3.10 or newer is required. Using a virtual environment is recommended.
 
 ```bash
-git clone [https://github.com/taltechloc/cogni-e-spin-inverse-design.git](https://github.com/taltechloc/cogni-e-spin-inverse-design.git)
+git clone https://github.com/taltechloc/cogni-e-spin-inverse-design.git
 cd cogni-e-spin-inverse-design
-
+pip install -e .            # core package (import name: espinid)
+pip install -e ".[analysis]"  # optional: SHAP, seaborn and Jupyter for the notebooks
 ```
 
-### Step 2: Install the Package
-Navigate to the specific installation directory and execute the installation script.
+### 💾 Data
 
-``` bach
-cd package/install
-./install_package.sh
+The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See `data/README.md` for details and attribution.
+
+To refresh the data and recreate the development/test split used in the article:
+
+```bash
+python scripts/fetch_esd_data.py   # download the latest release and extract the Ziabari subset
+python scripts/make_split.py       # data/dev.csv (76 rows) and data/test.csv (20 rows)
 ```
 
-### 💾 Data Preparation for Reproducibility
-
-The code requires the experimental data to be manually extracted from the cited publication and saved in a specific format for the model to train and validate.
-
-Data Source
-The experimental data (96 trials on poly(vinyl alcohol) or PVA) used to train the surrogate model was sourced from:
-
-Ziabari, M., Mottaghitalab, V. & Haghi, A. process. A new approach for optimization of electrospun nanofiber formation process. Korean J. Chem. Eng.
-
- 27(1), 340–354 (2010). https://doi.org/10.1007/s11814-009-0309-1 
-
-Required Format
-Extract the 96 experimental trials data (Table 1, Figure 2) from the source paper.
-
-Save this data into a CSV file named data.csv (or similar name specified in your loading script).
-
-The CSV file must contain the following columns, exactly matching the feature names used by the framework:
+Columns of `data/ziabari2010_pva.csv`:
 
 | Feature Name | Description                              |
 |--------------|------------------------------------------|
@@ -63,7 +47,7 @@ The CSV file must contain the following columns, exactly matching the feature na
 | diameter      | Target Output (Average Fiber Diameter (nm)) |
 
 ### 🧪 Reproducing Manuscript Figures and Tables
-All scripts necessary to rerun the full analysis, including EDA, regression model benchmarking, and optimization, are located in the main folder.
+All scripts necessary to rerun the full analysis, including EDA, regression model benchmarking, and optimization, are located in the `paper/` folder. Run each optimizer script from its own directory, for example `cd paper/pso && python pso_eval.py`.
 
 This folder contains:
 

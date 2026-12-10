@@ -5,7 +5,7 @@ records, in the row order of `ziabari2010_pva.csv`. It reproduces the published
 held-out set (20 samples) exactly.
 
 Usage:
-    python scripts/make_split.py [--data main/data/ziabari2010_pva.csv] [--out main/data]
+    python scripts/make_split.py [--data data/ziabari2010_pva.csv] [--out data]
 
 Outputs: dev.csv (76 rows), test.csv (20 rows).
 """
@@ -22,8 +22,8 @@ RANDOM_STATE = 42
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--data", default="main/data/ziabari2010_pva.csv", type=Path)
-    ap.add_argument("--out", default="main/data", type=Path)
+    ap.add_argument("--data", default="data/ziabari2010_pva.csv", type=Path)
+    ap.add_argument("--out", default="data", type=Path)
     args = ap.parse_args()
 
     df = pd.read_csv(args.data)
