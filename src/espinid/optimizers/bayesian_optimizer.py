@@ -5,6 +5,7 @@ from scipy.stats import norm
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import RBF, WhiteKernel
 from sklearn.gaussian_process.kernels import ConstantKernel as C
+from threadpoolctl import threadpool_limits
 
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
@@ -55,6 +56,11 @@ class BayesianOptimizer(BaseOptimizer):
         return float(self.objective.evaluate(x, target))
 
     def optimize(self, target):
+        # The GP and acquisition work on tiny matrices; multithreaded BLAS only adds overhead.
+        with threadpool_limits(limits=1):
+            return self._optimize(target)
+
+    def _optimize(self, target):
         """
         Run Bayesian optimization to find input(s) whose model prediction matches `target`.
         Returns an OptimizationResult-like object similar to your original.
