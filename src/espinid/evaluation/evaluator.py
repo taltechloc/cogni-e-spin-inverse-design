@@ -1,22 +1,23 @@
 # espinid/evaluation/evaluator.py
+import copy
 import json
 import os
 import time
+from datetime import datetime
 from typing import Any, Dict, List
 
+import matplotlib
 import numpy as np
 import pandas as pd
-from datetime import datetime
 from scipy.stats import t
-from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-import matplotlib
 matplotlib.use("Agg")  # safe backend for headless servers
 import matplotlib.pyplot as plt
 
 from espinid.dataset import Dataset
 from espinid.pipeline_factory import PipelineFactory
-from espinid.utils.plot_utils import plot_target_vs_prediction, plot_cost_trajectories
+from espinid.utils.plot_utils import plot_target_vs_prediction
 
 
 # -------------------------
@@ -237,6 +238,18 @@ def run_evaluation(
     dataset = Dataset(dataset_cfg)
     X_test, y_test = dataset.get_features_target(scaled=False)
 
+    # Search bounds come from the design space (the development data), never from the
+    # held-out samples, so the test set does not leak into the search.
+    if "design_space" not in config:
+        raise ValueError("config must define 'design_space' (dataset used to derive search bounds)")
+    X_design, _ = Dataset(config["design_space"]).get_features_target(scaled=False)
+    if list(X_design.columns) != list(X_test.columns):
+        raise ValueError("design_space and dataset must have the same feature columns")
+
+    # Candidates are scored one at a time; multithreaded prediction only adds overhead.
+    if hasattr(trained_model, "get_params") and "n_jobs" in trained_model.get_params():
+        trained_model.set_params(n_jobs=1)
+
     # Create run folder
     run_folder, plots_folder, log_file_path = create_run_folder(base=optimizer_name)
 
@@ -252,11 +265,10 @@ def run_evaluation(
     cost_histories_all_samples = []
     times_all_samples = []
 
-    # maintain legacy seeding for reproducibility; bootstrap uses its own RNG
-    np.random.seed(seed)
+    # Each (sample, replica) run gets its own optimizer seed, derived from `seed`.
 
     with open(log_file_path, "w") as log_f:
-        log_and_print(f"=== Held-Out Evaluation ===", log_f)
+        log_and_print("=== Held-Out Evaluation ===", log_f)
         log_and_print(f"Samples: {len(X_test)}  Replicas per sample: {n_replicas}", log_f)
 
         # ---------------------------------------------------
@@ -284,10 +296,11 @@ def run_evaluation(
             for r in range(n_replicas):
                 t0 = time.time()
 
-                # Create pipeline. Keep the call signature consistent with your factory.
+                replica_cfg = copy.deepcopy(pipeline_cfg)
+                replica_cfg["optimizer"]["seed"] = seed + 1000 * idx + r
                 pipeline = PipelineFactory.create_pipeline(
-                    pipeline_cfg,
-                    data_x=X_test,
+                    replica_cfg,
+                    data_x=X_design,
                     model=trained_model
                 )
 
@@ -380,7 +393,7 @@ def run_evaluation(
             inputs_arr = np.vstack(df_candidates["inputs"].values)
             for i in range(inputs_arr.shape[1]):
                 df_candidates[f"input_{i}"] = inputs_arr[:, i]
-            df_candidates.drop(columns=["inputs"], inplace=True)
+            df_candidates = df_candidates.drop(columns=["inputs"])
         except Exception:
             # leave 'inputs' column intact if expansion fails
             pass

@@ -7,14 +7,19 @@
     "file_type": "csv",
     "target_column": "diameter"
   },
+  "design_space": {
+    "file_path": "../../data/dev.csv",
+    "file_type": "csv",
+    "target_column": "diameter"
+  },
   "model": {
     "type": "XGBoostSurrogate",
     "params": {
-      "n_estimators": 100,
-      "colsample_bytree": 0.8,
+      "n_estimators": 200,
+      "colsample_bytree": 1.0,
       "learning_rate": 0.05,
-      "max_depth": 6,
-      "subsample": 0.9,
+      "max_depth": 3,
+      "subsample": 0.8,
       "random_state": 42
     }
   },
@@ -23,19 +28,16 @@
       "method": "minmax"
     },
     "objective": {
-      "type": "SURROGATE",
-      "params": {
-        "regularization": 0.1
-      }
+      "type": "SURROGATE"
     },
     "optimizer": {
-    "population_size": 70,
-    "generations": 170,
-    "crossover_rate": 0.6,
-    "mutation_factor": 0.6,
-    "strategy": "rand/1/bin",
-    "early_stop_patience": 20,
-    "optimizer_type": "DE"
-}
+      "population_size": 70,
+      "generations": 170,
+      "crossover_rate": 0.6,
+      "mutation_factor": 0.6,
+      "strategy": "rand/1/bin",
+      "early_stop_patience": 20,
+      "optimizer_type": "DE"
+    }
   }
 }

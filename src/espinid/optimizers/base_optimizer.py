@@ -1,5 +1,7 @@
 # optimizers/base_optimizer.py
 from abc import ABC, abstractmethod
+
+import numpy as np
 from matplotlib import pyplot as plt
 
 from espinid.optimizers.optimization_result import OptimizationResult
@@ -10,14 +12,17 @@ class BaseOptimizer(ABC):
     Abstract base class for optimization algorithms.
     """
 
-    def __init__(self, objective, boundaries):
+    def __init__(self, objective, boundaries, seed=None):
         """
         Parameters:
             objective: An instance of BaseObjective
             boundaries (list of tuples): [(min1, max1), (min2, max2), ...]
+            seed (int, optional): seed for this optimizer's random number generator
         """
         self.objective = objective
         self.boundaries = boundaries
+        self.seed = seed
+        self.rng = np.random.default_rng(seed)
 
     @abstractmethod
     def optimize(self, target)  -> OptimizationResult:

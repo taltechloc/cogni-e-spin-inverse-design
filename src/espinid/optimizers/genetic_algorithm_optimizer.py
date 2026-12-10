@@ -4,7 +4,6 @@ import numpy as np
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
 
-
 GAConfig = {
     "population_size": None,
     "generations": None,
@@ -22,7 +21,7 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
     """
 
     def __init__(self, definition, objective, boundaries):
-        super().__init__(objective, boundaries)
+        super().__init__(objective, boundaries, seed=definition.get("seed"))
         self.population_size = definition.get("population_size", 50)
         self.generations = definition.get("generations", 20)
         self.crossover_rate = definition.get("crossover_rate", 0.8)
@@ -36,15 +35,10 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
 
     def optimize(self, target):
         # Initialize population
-        population = np.random.uniform(self.lower_bounds, self.upper_bounds,
+        population = self.rng.uniform(self.lower_bounds, self.upper_bounds,
                                        size=(self.population_size, self.dim))
 
-        def obj_fun(x):
-            x = np.array(x).reshape(1, -1)
-            pred = self.objective.model.predict(x)[0]
-            return (pred - target) ** 2
-
-        fitness = np.array([obj_fun(ind) for ind in population])
+        fitness = self.objective.evaluate_many(population, target)
         best_idx = np.argmin(fitness)
         best_solution = population[best_idx].copy()
         best_fitness = fitness[best_idx]
@@ -65,7 +59,7 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
             self._mutate(offspring)
 
             # Evaluate offspring
-            fitness_offspring = np.array([obj_fun(ind) for ind in offspring])
+            fitness_offspring = self.objective.evaluate_many(offspring, target)
 
             # Combine and select the next generation
             combined_pop = np.vstack((population, offspring))
@@ -96,7 +90,7 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
             if no_improvement_counter >= self.early_stop_patience:
                 break
 
-        predicted = self.objective.model.predict(best_solution.reshape(1, -1)).item()
+        predicted = self.objective.predict(best_solution)
         top_positions = [p for c, p in top_candidates]
         plots_data = {
             "cost_history": self.plot_cost_history(
@@ -121,7 +115,7 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
         selected = []
         pop_size = len(pop)
         for _ in range(self.population_size):
-            aspirants_idx = np.random.choice(pop_size, k)
+            aspirants_idx = self.rng.choice(pop_size, k)
             aspirants_fit = fit[aspirants_idx]
             winner = aspirants_idx[np.argmin(aspirants_fit)]
             selected.append(pop[winner].copy())
@@ -133,8 +127,8 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
             parent1 = selected[i]
             parent2 = selected[i + 1] if i + 1 < self.population_size else selected[0]
 
-            if np.random.rand() < self.crossover_rate:
-                cross_pt = np.random.randint(1, self.dim)
+            if self.rng.random() < self.crossover_rate:
+                cross_pt = self.rng.integers(1, self.dim)
                 child1 = np.concatenate((parent1[:cross_pt], parent2[cross_pt:]))
                 child2 = np.concatenate((parent2[:cross_pt], parent1[cross_pt:]))
             else:
@@ -146,7 +140,7 @@ class GeneticAlgorithmOptimizer(BaseOptimizer):
 
     def _mutate(self, offspring):
         for i in range(self.population_size):
-            if np.random.rand() < self.mutation_rate:
-                mutation = np.random.normal(0, self.mutation_scale, self.dim)
+            if self.rng.random() < self.mutation_rate:
+                mutation = self.rng.normal(0, self.mutation_scale, self.dim)
                 offspring[i] += mutation
                 offspring[i] = np.clip(offspring[i], self.lower_bounds, self.upper_bounds)

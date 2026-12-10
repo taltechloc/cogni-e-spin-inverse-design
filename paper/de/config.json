@@ -23,19 +23,16 @@
       "method": "minmax"
     },
     "objective": {
-      "type": "SURROGATE",
-      "params": {
-        "regularization": 0.1
-      }
+      "type": "SURROGATE"
     },
     "optimizer": {
-    "population_size": 70,
-    "generations": 80,
-    "crossover_rate": 0.6,
-    "mutation_factor": 0.6,
-    "strategy": "rand/1/bin",
-    "early_stop_patience": 20,
-    "optimizer_type": "DE"
-}
+      "population_size": 70,
+      "generations": 80,
+      "crossover_rate": 0.6,
+      "mutation_factor": 0.6,
+      "strategy": "rand/1/bin",
+      "early_stop_patience": 20,
+      "optimizer_type": "DE"
+    }
   }
 }

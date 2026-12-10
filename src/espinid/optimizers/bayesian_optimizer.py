@@ -1,9 +1,10 @@
 # optimizers/bayesian_optimizer.py
 import numpy as np
-from scipy.stats import norm
 from scipy.optimize import minimize
+from scipy.stats import norm
 from sklearn.gaussian_process import GaussianProcessRegressor
-from sklearn.gaussian_process.kernels import RBF, ConstantKernel as C, WhiteKernel
+from sklearn.gaussian_process.kernels import RBF, WhiteKernel
+from sklearn.gaussian_process.kernels import ConstantKernel as C
 
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
@@ -32,7 +33,7 @@ class BayesianOptimizer(BaseOptimizer):
     """
 
     def __init__(self, definition, objective, boundaries):
-        super().__init__(objective, boundaries)
+        super().__init__(objective, boundaries, seed=definition.get("seed"))
         self.n_init = int(definition.get("n_init", 10))
         self.n_iter = int(definition.get("n_iter", 50))
         self.acquisition_function = definition.get("acquisition_function", "ucb")
@@ -50,13 +51,8 @@ class BayesianOptimizer(BaseOptimizer):
 
 
     def _squared_error(self, x, target):
-        """
-        x: 1D array of shape (dim,) or 2D (1, dim)
-        returns scalar squared error between model(x) and target.
-        """
-        x = np.array(x).reshape(1, -1)
-        pred = np.asarray(self.objective.model.predict(x)).ravel()[0]
-        return float((pred - target) ** 2)
+        """Objective value (by default the squared error between model(x) and target)."""
+        return float(self.objective.evaluate(x, target))
 
     def optimize(self, target):
         """
@@ -65,7 +61,7 @@ class BayesianOptimizer(BaseOptimizer):
         """
 
         # --- initial design (random uniform)
-        X = np.random.uniform(self.lower_bounds, self.upper_bounds, size=(self.n_init, self.dim))
+        X = self.rng.uniform(self.lower_bounds, self.upper_bounds, size=(self.n_init, self.dim))
         y = np.array([self._squared_error(x, target) for x in X], dtype=float)
 
         best_idx = int(np.argmin(y))
@@ -80,7 +76,8 @@ class BayesianOptimizer(BaseOptimizer):
 
         for it in range(self.n_iter):
             # Fit GP on the current (X,y)
-            gp = GaussianProcessRegressor(kernel=self.kernel, n_restarts_optimizer=5, normalize_y=True)
+            gp = GaussianProcessRegressor(kernel=self.kernel, n_restarts_optimizer=5, normalize_y=True,
+                                          random_state=int(self.rng.integers(2**31 - 1)))
             gp.fit(X, y)
 
             # Acquisition function: return scalar (higher is better)
@@ -125,7 +122,7 @@ class BayesianOptimizer(BaseOptimizer):
             best_point = None
 
             for _ in range(n_restarts):
-                x0 = np.random.uniform(self.lower_bounds, self.upper_bounds)
+                x0 = self.rng.uniform(self.lower_bounds, self.upper_bounds)
                 try:
                     res = minimize(
                         neg_acquisition,
@@ -146,7 +143,7 @@ class BayesianOptimizer(BaseOptimizer):
 
             # Fallback: if optimizer failed, sample random candidate and evaluate acquisition
             if best_point is None:
-                random_pts = np.random.uniform(self.lower_bounds, self.upper_bounds, size=(10, self.dim))
+                random_pts = self.rng.uniform(self.lower_bounds, self.upper_bounds, size=(10, self.dim))
                 acq_vals = [acquisition(r) for r in random_pts]
                 best_point = random_pts[int(np.argmax(acq_vals))]
 
@@ -172,7 +169,7 @@ class BayesianOptimizer(BaseOptimizer):
             if no_improvement_counter >= self.early_stop_patience:
                 break
 
-        predicted = float(np.asarray(self.objective.model.predict(best_solution.reshape(1, -1))).ravel()[0])
+        predicted = self.objective.predict(best_solution)
         top_positions = [p for c, p in top_candidates]
 
         plots_data = {

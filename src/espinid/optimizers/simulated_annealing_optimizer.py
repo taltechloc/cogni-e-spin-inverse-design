@@ -4,7 +4,6 @@ import numpy as np
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
 
-
 SAConfig = {
     "initial_temperature": None,
     "cooling_rate": None,
@@ -21,7 +20,7 @@ class SimulatedAnnealingOptimizer(BaseOptimizer):
     """
 
     def __init__(self, definition, objective, boundaries):
-        super().__init__(objective, boundaries)
+        super().__init__(objective, boundaries, seed=definition.get("seed"))
         self.initial_temperature = definition.get("initial_temperature", 1000.0)
         self.cooling_rate = definition.get("cooling_rate", 0.95)
         self.iterations_per_temp = definition.get("iterations_per_temp", 100)
@@ -34,12 +33,10 @@ class SimulatedAnnealingOptimizer(BaseOptimizer):
 
     def optimize(self, target):
         def obj_fun(x):
-            x = np.array(x).reshape(1, -1)
-            pred = self.objective.model.predict(x).item()
-            return (pred - target) ** 2
+            return self.objective.evaluate(x, target)
 
         # Initialize current solution
-        current_solution = np.random.uniform(self.lower_bounds, self.upper_bounds)
+        current_solution = self.rng.uniform(self.lower_bounds, self.upper_bounds)
         current_cost = obj_fun(current_solution)
 
         best_solution = current_solution.copy()
@@ -53,13 +50,13 @@ class SimulatedAnnealingOptimizer(BaseOptimizer):
         while temperature > 1e-8:
             for _ in range(self.iterations_per_temp):
                 # Generate neighbor
-                neighbor = current_solution + np.random.normal(0, self.step_size, self.dim)
+                neighbor = current_solution + self.rng.normal(0, self.step_size, self.dim)
                 neighbor = np.clip(neighbor, self.lower_bounds, self.upper_bounds)
                 neighbor_cost = obj_fun(neighbor)
 
                 # Acceptance criterion
                 cost_diff = neighbor_cost - current_cost
-                if cost_diff < 0 or np.random.rand() < np.exp(-cost_diff / temperature):
+                if cost_diff < 0 or self.rng.random() < np.exp(-cost_diff / temperature):
                     current_solution = neighbor
                     current_cost = neighbor_cost
 
@@ -85,7 +82,7 @@ class SimulatedAnnealingOptimizer(BaseOptimizer):
             # Cool down
             temperature *= self.cooling_rate
 
-        predicted = self.objective.model.predict(best_solution.reshape(1, -1)).item()
+        predicted = self.objective.predict(best_solution)
         top_positions = [p for c, p in top_candidates]
 
         plots_data = {

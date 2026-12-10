@@ -1,8 +1,8 @@
 # pipeline_factory.py
 
-from espinid.pipeline import Pipeline
 from espinid.objective.objective_type import ObjectiveType
 from espinid.optimizers.optimizer_type import OptimizerType
+from espinid.pipeline import Pipeline
 
 
 class PipelineFactory:
@@ -46,6 +46,9 @@ class PipelineFactory:
 
     @staticmethod
     def _create_objective(objective_definition, model):
-        objective_type_str = objective_definition.get("objective_type", "SURROGATE").upper()
+        objective_definition = objective_definition or {}
+        objective_type_str = objective_definition.get(
+            "objective_type", objective_definition.get("type", "SURROGATE")
+        ).upper()
         objective_type = ObjectiveType[objective_type_str]
         return objective_type.create(model, **objective_definition.get("params", {}))

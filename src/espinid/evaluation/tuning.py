@@ -1,12 +1,14 @@
-import json
 import itertools
-import numpy as np
+import json
+import os
 from copy import deepcopy
+from datetime import datetime
+
+import numpy as np
 from sklearn.metrics import r2_score
+
 from espinid.dataset import Dataset
 from espinid.pipeline_factory import PipelineFactory
-import os
-from datetime import datetime
 
 
 def mean_std_string(values):
@@ -51,6 +53,7 @@ def run_hyperparameter_tuning(config_path, optimizer_name, param_grid, surrogate
         for i, params in enumerate(param_combinations, 1):
             pipeline_cfg = deepcopy(config["pipeline"])
             pipeline_cfg["optimizer"].update(params)
+            pipeline_cfg["optimizer"].setdefault("seed", config.get("global", {}).get("seed"))
             pipeline = PipelineFactory.create_pipeline(pipeline_cfg, X_full, surrogate_model)
 
             # Evaluate optimizer for all targets
@@ -95,13 +98,13 @@ def run_hyperparameter_tuning(config_path, optimizer_name, param_grid, surrogate
 
         log("\n=== Best Optimizer Hyperparameters ===")
         log(str(best_params))
-        log(f"\nValidation metrics (mean ± std):")
+        log("\nValidation metrics (mean ± std):")
         log(f"MAE:  {final_mae_str}")
         log(f"RMSE: {final_rmse_str}")
         log(f"R²:   {best_r2:.3f}")
 
         # Also show raw values for reference
-        log(f"\nRaw values:")
+        log("\nRaw values:")
         log(f"MAE mean: {np.mean(best_errors):.3f}")
         log(f"MAE std:  {np.std(best_errors, ddof=1):.3f}")
         log(f"RMSE mean: {np.mean(best_rmse):.3f}")

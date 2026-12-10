@@ -1,7 +1,8 @@
-import numpy as np
 import matplotlib.pyplot as plt
-from scipy import stats
+import numpy as np
 from matplotlib.ticker import MultipleLocator
+from scipy import stats
+
 
 def plot_target_vs_prediction(results_dict, method_name, r2, save_path=None, dpi=300):
     predictions = np.array(results_dict["predictions"])      # <- this is already the replica mean

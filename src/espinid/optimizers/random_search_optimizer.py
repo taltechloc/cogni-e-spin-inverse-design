@@ -4,7 +4,6 @@ import numpy as np
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
 
-
 RSConfig = {
     "n_iter": None,          # int
     "optimizer_type": "RandomSearch"
@@ -17,7 +16,7 @@ class RandomSearchOptimizer(BaseOptimizer):
     """
 
     def __init__(self, definition, objective, boundaries):
-        super().__init__(objective, boundaries)
+        super().__init__(objective, boundaries, seed=definition.get("seed"))
         self.n_iter = definition.get("n_iter", 20)
 
         # Derived values
@@ -33,8 +32,7 @@ class RandomSearchOptimizer(BaseOptimizer):
         top_candidates = []
 
         for _ in range(self.n_iter):
-            x = np.array([np.random.uniform(self.lower_bounds[i], self.upper_bounds[i])
-                          for i in range(self.dim)])
+            x = self.rng.uniform(self.lower_bounds, self.upper_bounds)
             cost = self.objective.evaluate(x, target)
             cost_history.append(cost)
 
@@ -47,7 +45,7 @@ class RandomSearchOptimizer(BaseOptimizer):
             top_candidates = sorted(top_candidates, key=lambda t: t[0])[:5]
 
         top_positions = [p for c, p in top_candidates]
-        predicted = self.objective.model.predict(best_x.reshape(1, -1)).item()
+        predicted = self.objective.predict(best_x)
 
         plots_data = {
             "cost_history": self.plot_cost_history(

@@ -1,6 +1,7 @@
 # models/xgboost.py
-from xgboost import XGBRegressor
 from dataclasses import dataclass
+
+from xgboost import XGBRegressor
 
 from espinid.models.base_model import BaseModel
 

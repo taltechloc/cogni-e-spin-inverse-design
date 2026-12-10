@@ -6,7 +6,8 @@ from espinid.objective.base_objective import BaseObjective
 
 class SurrogateObjective(BaseObjective):
     """
-    Wraps a surrogate model as an optimization objective.
+    Squared error between a surrogate model's prediction and the target value:
+    loss(x) = (model(x) - target)^2.
     """
 
     def __init__(self, model, **kwargs):
@@ -14,34 +15,17 @@ class SurrogateObjective(BaseObjective):
         Parameters
         ----------
         model : object
-            Trained surrogate model (e.g., XGBoostSurrogate)
-        kwargs : dict
-            Extra parameters for customization (e.g., regularization, weighting).
+            Trained surrogate model exposing ``predict(X)`` for a 2D array X.
         """
+        if kwargs:
+            raise TypeError(f"SurrogateObjective got unsupported parameters: {sorted(kwargs)}")
         self.model = model
-        self.params = kwargs
 
-    def evaluate(self, X, target):
-        """
-        Evaluate the objective function.
-        Default: (Predicted - target)²
+    def predict_many(self, X):
+        X = np.asarray(X, dtype=float)
+        if X.ndim == 1:
+            X = X.reshape(1, -1)
+        return np.asarray(self.model.predict(X), dtype=float).reshape(-1)
 
-        Parameters
-        ----------
-        X : array-like
-            Candidate input.
-        target : float
-            Desired target value.
-
-        Returns
-        -------
-        float
-            Loss value.
-        """
-        X = np.array(X).reshape(1, -1)
-        predicted = self.model.predict(X)[0]
-
-        # basic squared error
-        loss = (predicted - target) ** 2
-
-        return loss
+    def evaluate_many(self, X, target):
+        return (self.predict_many(X) - target) ** 2

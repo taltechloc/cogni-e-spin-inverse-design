@@ -1,8 +1,9 @@
 # optimizers/grid_search_optimizer.py
-import numpy as np
 import warnings
 from itertools import product
 from math import prod
+
+import numpy as np
 
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
@@ -229,30 +230,8 @@ class GridSearchOptimizer(BaseOptimizer):
 
             X = np.vstack(replica_pts)  # (m, dim)
 
-            # batch predict if possible (most models accept a 2D array)
-            try:
-                preds = self.objective.model.predict(X)
-                preds = np.asarray(preds).reshape(-1)
-                if preds.shape[0] != X.shape[0]:
-                    # fallback: model returned a scalar or unexpected shape; try per-row predict
-                    raise ValueError("Model returned wrong shape for batched predict")
-            except Exception:
-                # fallback to per-row predictions
-                preds = []
-                for row in X:
-                    try:
-                        p = self.objective.model.predict(row.reshape(1, -1))
-                        # try to extract scalar
-                        if np.ndim(p) == 0:
-                            preds.append(float(p))
-                        else:
-                            preds.append(float(np.asarray(p).reshape(-1)[0]))
-                    except Exception as e:
-                        # re-raise with context
-                        raise RuntimeError(f"Model predict failed on row {row}: {e}") from e
-                preds = np.asarray(preds)
-
-            costs = (preds - target) ** 2
+            preds = self.objective.predict_many(X)
+            costs = self.objective.evaluate_many(X, target)
 
             if self.replica_strategy == "min":
                 idx_best = int(np.argmin(costs))

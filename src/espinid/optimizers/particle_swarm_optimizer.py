@@ -5,7 +5,6 @@ from matplotlib import pyplot as plt
 from espinid.optimizers.base_optimizer import BaseOptimizer
 from espinid.optimizers.optimization_result import OptimizationResult
 
-
 PSOConfig = {
     # Template configuration for PSOOptimizer
     # Actual values assignment in config.py
@@ -26,7 +25,7 @@ class ParticleSwarmOptimizer(BaseOptimizer):
     """
 
     def __init__(self, definition, objective, boundaries):
-        super().__init__(objective, boundaries)
+        super().__init__(objective, boundaries, seed=definition.get("seed"))
         self.n_iter = definition.get("n_iter")
         self.n_particles = definition.get("n_particles")
         self.dim = len(boundaries)
@@ -45,12 +44,12 @@ class ParticleSwarmOptimizer(BaseOptimizer):
         """
         Initializes particles, velocities, best positions, and costs.
         """
-        particles = np.random.uniform(low=self.lower_bounds, high=self.upper_bounds,
+        particles = self.rng.uniform(low=self.lower_bounds, high=self.upper_bounds,
                                       size=(self.n_particles, self.dim))
         velocities = np.zeros_like(particles)
 
         best_positions = particles.copy()
-        best_costs = np.array([self.objective.evaluate(p, target) for p in particles])
+        best_costs = self.objective.evaluate_many(particles, target)
 
         global_best_index = np.argmin(best_costs)
         global_best_position = best_positions[global_best_index].copy()
@@ -76,7 +75,7 @@ class ParticleSwarmOptimizer(BaseOptimizer):
         for iteration in range(self.n_iter):
             # Update inertia
             w = self.w_max - (self.w_max - self.w_min) * (iteration / self.n_iter)
-            r1, r2 = np.random.rand(self.n_particles, self.dim), np.random.rand(self.n_particles, self.dim)
+            r1, r2 = self.rng.random((self.n_particles, self.dim)), self.rng.random((self.n_particles, self.dim))
             cognitive = self.c1 * r1 * (best_positions - particles)
             social = self.c2 * r2 * (global_best_position - particles)
             velocities = w * velocities + cognitive + social
@@ -84,7 +83,7 @@ class ParticleSwarmOptimizer(BaseOptimizer):
             particles += velocities
             particles = np.clip(particles, self.lower_bounds, self.upper_bounds)
 
-            costs = np.array([self.objective.evaluate(p, target) for p in particles])
+            costs = self.objective.evaluate_many(particles, target)
             improved = costs < best_costs
             best_positions[improved] = particles[improved]
             best_costs[improved] = costs[improved]
@@ -112,7 +111,7 @@ class ParticleSwarmOptimizer(BaseOptimizer):
                 break
 
         top_positions = [p for c, p in top_candidates]
-        predicted = self.objective.model.predict(global_best_position.reshape(1, -1)).item()
+        predicted = self.objective.predict(global_best_position)
 
         # Generate plots and store in dictionary
         plots_data = self._generate_all_plots(cost_history, swarm_diversity_history, particle_trajectories)
