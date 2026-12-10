@@ -42,6 +42,9 @@ dependencies = [
 analysis = ["shap>=0.44", "seaborn>=0.13", "jupyter"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
+[project.scripts]
+espinid = "espinid.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/taltechloc/cogni-e-spin-inverse-design"
 Issues = "https://github.com/taltechloc/cogni-e-spin-inverse-design/issues"

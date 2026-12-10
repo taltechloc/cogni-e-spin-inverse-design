@@ -17,7 +17,6 @@ class OptimizerTypeError(Exception):
 class OptimizerType(Enum):
     PSO = "PSO"
     RANDOM_SEARCH = "RANDOM_SEARCH"
-    KNN_Search = "KNN_Search"
     GA = "GA"
     GRID_SEARCH = "GRID_SEARCH"
     SA = "SA"

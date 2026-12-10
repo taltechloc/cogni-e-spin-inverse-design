@@ -14,7 +14,7 @@ class PipelineFactory:
         )
 
         # 2. Create objective
-        objective_function = PipelineFactory._create_objective(definition.get("objective"), model)
+        objective_function = PipelineFactory._create_objective(definition.get("objective"), model, data_x, boundaries)
 
         # 3. Create optimizer
         optimizer_definition = definition.get("optimizer", {})
@@ -45,10 +45,12 @@ class PipelineFactory:
             raise ValueError(f"Unknown boundary method: {method}")
 
     @staticmethod
-    def _create_objective(objective_definition, model):
+    def _create_objective(objective_definition, model, data_x=None, boundaries=None):
         objective_definition = objective_definition or {}
         objective_type_str = objective_definition.get(
             "objective_type", objective_definition.get("type", "SURROGATE")
         ).upper()
         objective_type = ObjectiveType[objective_type_str]
-        return objective_type.create(model, **objective_definition.get("params", {}))
+        reference = data_x.to_numpy(dtype=float) if hasattr(data_x, "to_numpy") else data_x
+        return objective_type.create(model, data_x=reference, boundaries=boundaries,
+                                     **objective_definition.get("params", {}))

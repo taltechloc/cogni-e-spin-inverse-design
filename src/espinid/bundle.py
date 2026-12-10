@@ -1,0 +1,79 @@
+# bundle.py
+"""Save and load a trained surrogate together with the metadata needed to use it safely."""
+
+import platform
+from dataclasses import dataclass, field
+from importlib import metadata
+from pathlib import Path
+from typing import List, Optional, Tuple
+
+import joblib
+import numpy as np
+import pandas as pd
+
+
+def _version(pkg):
+    try:
+        return metadata.version(pkg)
+    except metadata.PackageNotFoundError:
+        return None
+
+
+@dataclass
+class ModelBundle:
+    """
+    A trained surrogate plus its feature names, target name, search bounds and the
+    reference (training) inputs, saved as a single joblib file.
+
+    The bundle records the package versions used to train it; loading with different
+    major versions of scikit-learn or XGBoost raises a warning, because pickled models
+    are not guaranteed to be portable across versions.
+    """
+
+    model: object
+    feature_names: List[str]
+    target_name: str
+    bounds: List[Tuple[float, float]]
+    reference_X: Optional[np.ndarray] = None
+    versions: dict = field(default_factory=dict)
+
+    @classmethod
+    def from_training_data(cls, model, X: pd.DataFrame, y: pd.Series):
+        return cls(
+            model=model,
+            feature_names=list(X.columns),
+            target_name=str(y.name),
+            bounds=[(float(X[c].min()), float(X[c].max())) for c in X.columns],
+            reference_X=X.to_numpy(dtype=float),
+        )
+
+    def save(self, path):
+        self.versions = {
+            "espinid": _version("espinid"),
+            "scikit-learn": _version("scikit-learn"),
+            "xgboost": _version("xgboost"),
+            "numpy": _version("numpy"),
+            "python": platform.python_version(),
+        }
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump(self, path)
+        return path
+
+    @staticmethod
+    def load(path, warn=True):
+        bundle = joblib.load(path)
+        if not isinstance(bundle, ModelBundle):
+            raise TypeError(f"{path} does not contain a ModelBundle")
+        if warn:
+            import warnings
+
+            for pkg in ("scikit-learn", "xgboost"):
+                saved, now = bundle.versions.get(pkg), _version(pkg)
+                if saved and now and saved.split(".")[0] != now.split(".")[0]:
+                    warnings.warn(
+                        f"{path} was saved with {pkg} {saved}; installed version is {now}", stacklevel=2
+                    )
+        return bundle
+
+    def bounds_dict(self):
+        return dict(zip(self.feature_names, self.bounds))
