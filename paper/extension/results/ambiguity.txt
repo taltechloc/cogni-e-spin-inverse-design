@@ -1,0 +1,2 @@
+Share of the design space predicted within +/-2.0 nm of each held-out target (saved XGBoost surrogate, 20000 uniform samples):
+mean 0.0371, median 0.0273, min 0.0000, max 0.1586

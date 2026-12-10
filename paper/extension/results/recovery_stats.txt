@@ -1,0 +1,86 @@
+Baselines (mean over 20 held-out targets)
+random1              0.4721
+random5              0.3182
+lookup1              0.4526
+lookup5              0.2731
+lookup1_abs_error    2.2495
+
+Paired comparisons (a - b; negative = a closer/better); Wilcoxon signed-rank, n = 20
+                            quantity                       a                       b  mean_a  mean_b  mean_diff  ci_low  ci_high  a_better_count  n  wilcoxon_p
+     single recipe distance (d_best)           PSO/SURROGATE                random-1  0.3833  0.4721    -0.0888 -0.1577  -0.0235              14 20      0.0266
+     single recipe distance (d_best)           PSO/SURROGATE                lookup-1  0.3833  0.4526    -0.0693 -0.1336   0.0010              12 20      0.0702
+         recipe set distance (d_min)           PSO/SURROGATE                random-5  0.2675  0.3182    -0.0507 -0.0926  -0.0115              13 20      0.0696
+         recipe set distance (d_min)           PSO/SURROGATE                lookup-5  0.2675  0.2731    -0.0056 -0.0514   0.0372               9 20      1.0000
+     single recipe distance (d_best)              PSO/ROBUST                random-1  0.3836  0.4721    -0.0885 -0.1762  -0.0018              16 20      0.0532
+     single recipe distance (d_best)              PSO/ROBUST                lookup-1  0.3836  0.4526    -0.0690 -0.1593   0.0155              15 20      0.0215
+         recipe set distance (d_min)              PSO/ROBUST                random-5  0.2757  0.3182    -0.0425 -0.1105   0.0319              13 20      0.0897
+         recipe set distance (d_min)              PSO/ROBUST                lookup-5  0.2757  0.2731     0.0026 -0.0529   0.0615              12 20      0.7841
+  distance to nearest training point              PSO/ROBUST           PSO/SURROGATE  0.0797  0.2684    -0.1888 -0.2485  -0.1124              18 20      0.0009
+         recipe set distance (d_min)              PSO/ROBUST           PSO/SURROGATE  0.2757  0.2675     0.0082 -0.0545   0.0803               9 20      0.8405
+prediction error of best recipe (nm)              PSO/ROBUST           PSO/SURROGATE  3.9143  2.8353     1.0790  0.5441   1.6074               3 20      0.0019
+     single recipe distance (d_best)            DE/SURROGATE                random-1  0.4678  0.4721    -0.0043 -0.1035   0.0868               8 20      0.8124
+     single recipe distance (d_best)            DE/SURROGATE                lookup-1  0.4678  0.4526     0.0153 -0.0659   0.0986              10 20      0.7782
+         recipe set distance (d_min)            DE/SURROGATE                random-5  0.2546  0.3182    -0.0636 -0.1152  -0.0131              15 20      0.0296
+         recipe set distance (d_min)            DE/SURROGATE                lookup-5  0.2546  0.2731    -0.0186 -0.0704   0.0299              10 20      0.6215
+     single recipe distance (d_best)               DE/ROBUST                random-1  0.3789  0.4721    -0.0932 -0.1747  -0.0169              16 20      0.0296
+     single recipe distance (d_best)               DE/ROBUST                lookup-1  0.3789  0.4526    -0.0737 -0.1545  -0.0128              15 20      0.0136
+         recipe set distance (d_min)               DE/ROBUST                random-5  0.2661  0.3182    -0.0521 -0.1215   0.0163              15 20      0.0897
+         recipe set distance (d_min)               DE/ROBUST                lookup-5  0.2661  0.2731    -0.0071 -0.0689   0.0547              10 20      0.8405
+  distance to nearest training point               DE/ROBUST            DE/SURROGATE  0.0613  0.2362    -0.1749 -0.2453  -0.0951              19 20      0.0004
+         recipe set distance (d_min)               DE/ROBUST            DE/SURROGATE  0.2661  0.2546     0.0115 -0.0573   0.0787               9 20      0.6742
+prediction error of best recipe (nm)               DE/ROBUST            DE/SURROGATE  3.7490  2.6599     1.0891  0.5855   1.5671               1 20      0.0010
+     single recipe distance (d_best)            BO/SURROGATE                random-1  0.4313  0.4721    -0.0408 -0.1278   0.0429              10 20      0.4524
+     single recipe distance (d_best)            BO/SURROGATE                lookup-1  0.4313  0.4526    -0.0213 -0.1005   0.0572               9 20      0.7172
+         recipe set distance (d_min)            BO/SURROGATE                random-5  0.3024  0.3182    -0.0158 -0.0792   0.0498              10 20      0.5706
+         recipe set distance (d_min)            BO/SURROGATE                lookup-5  0.3024  0.2731     0.0293 -0.0323   0.0911               8 20      0.3760
+     single recipe distance (d_best)               BO/ROBUST                random-1  0.3772  0.4721    -0.0949 -0.1840  -0.0133              12 20      0.1140
+     single recipe distance (d_best)               BO/ROBUST                lookup-1  0.3772  0.4526    -0.0754 -0.1755   0.0166              11 20      0.2305
+         recipe set distance (d_min)               BO/ROBUST                random-5  0.2536  0.3182    -0.0646 -0.1357   0.0026              12 20      0.1054
+         recipe set distance (d_min)               BO/ROBUST                lookup-5  0.2536  0.2731    -0.0195 -0.0790   0.0354               8 20      0.9273
+  distance to nearest training point               BO/ROBUST            BO/SURROGATE  0.2620  0.2690    -0.0071 -0.0659   0.0554              10 20      0.5566
+         recipe set distance (d_min)               BO/ROBUST            BO/SURROGATE  0.2536  0.3024    -0.0488 -0.1288   0.0287              12 20      0.2162
+prediction error of best recipe (nm)               BO/ROBUST            BO/SURROGATE  4.1565  3.2317     0.9248  0.2635   1.5515               3 20      0.0057
+     single recipe distance (d_best)   GRID_SEARCH/SURROGATE                random-1  0.4623  0.4721    -0.0098 -0.0910   0.0688              11 20      0.8695
+     single recipe distance (d_best)   GRID_SEARCH/SURROGATE                lookup-1  0.4623  0.4526     0.0098 -0.0595   0.0832               8 20      0.8313
+         recipe set distance (d_min)   GRID_SEARCH/SURROGATE                random-5  0.2616  0.3182    -0.0566 -0.1004  -0.0118              16 20      0.0215
+         recipe set distance (d_min)   GRID_SEARCH/SURROGATE                lookup-5  0.2616  0.2731    -0.0115 -0.0609   0.0413              11 20      0.4688
+     single recipe distance (d_best)      GRID_SEARCH/ROBUST                random-1  0.3652  0.4721    -0.1069 -0.1829  -0.0365              17 20      0.0049
+     single recipe distance (d_best)      GRID_SEARCH/ROBUST                lookup-1  0.3652  0.4526    -0.0874 -0.1700  -0.0219              13 20      0.0156
+         recipe set distance (d_min)      GRID_SEARCH/ROBUST                random-5  0.2580  0.3182    -0.0603 -0.1117  -0.0137              14 20      0.0215
+         recipe set distance (d_min)      GRID_SEARCH/ROBUST                lookup-5  0.2580  0.2731    -0.0152 -0.0671   0.0349              10 20      0.8695
+  distance to nearest training point      GRID_SEARCH/ROBUST   GRID_SEARCH/SURROGATE  0.0854  0.2070    -0.1216 -0.2030  -0.0370              11 20      0.0185
+         recipe set distance (d_min)      GRID_SEARCH/ROBUST   GRID_SEARCH/SURROGATE  0.2580  0.2616    -0.0037 -0.0434   0.0327               7 20      0.8767
+prediction error of best recipe (nm)      GRID_SEARCH/ROBUST   GRID_SEARCH/SURROGATE  3.7240  2.6405     1.0836  0.5752   1.5683               1 20      0.0010
+     single recipe distance (d_best)            GA/SURROGATE                random-1  0.3824  0.4721    -0.0897 -0.1612  -0.0199              13 20      0.0362
+     single recipe distance (d_best)            GA/SURROGATE                lookup-1  0.3824  0.4526    -0.0702 -0.1361  -0.0027              13 20      0.0696
+         recipe set distance (d_min)            GA/SURROGATE                random-5  0.2533  0.3182    -0.0649 -0.1114  -0.0214              13 20      0.0296
+         recipe set distance (d_min)            GA/SURROGATE                lookup-5  0.2533  0.2731    -0.0198 -0.0764   0.0343              12 20      0.5958
+     single recipe distance (d_best)               GA/ROBUST                random-1  0.4016  0.4721    -0.0705 -0.1348  -0.0043              14 20      0.0897
+     single recipe distance (d_best)               GA/ROBUST                lookup-1  0.4016  0.4526    -0.0510 -0.1326   0.0296              14 20      0.2024
+         recipe set distance (d_min)               GA/ROBUST                random-5  0.2964  0.3182    -0.0218 -0.0850   0.0361              11 20      0.5706
+         recipe set distance (d_min)               GA/ROBUST                lookup-5  0.2964  0.2731     0.0232 -0.0381   0.0833               9 20      0.5459
+  distance to nearest training point               GA/ROBUST            GA/SURROGATE  0.0559  0.2753    -0.2194 -0.2631  -0.1789              20 20      0.0000
+         recipe set distance (d_min)               GA/ROBUST            GA/SURROGATE  0.2964  0.2533     0.0431 -0.0316   0.1049               6 20      0.0583
+prediction error of best recipe (nm)               GA/ROBUST            GA/SURROGATE  5.5560  4.1172     1.4388  0.3681   3.0495               3 20      0.0051
+     single recipe distance (d_best) RANDOM_SEARCH/SURROGATE                random-1  0.3884  0.4721    -0.0837 -0.1394  -0.0302              13 20      0.0192
+     single recipe distance (d_best) RANDOM_SEARCH/SURROGATE                lookup-1  0.3884  0.4526    -0.0641 -0.1327   0.0050              14 20      0.0532
+         recipe set distance (d_min) RANDOM_SEARCH/SURROGATE                random-5  0.3050  0.3182    -0.0132 -0.0573   0.0305              11 20      0.7285
+         recipe set distance (d_min) RANDOM_SEARCH/SURROGATE                lookup-5  0.3050  0.2731     0.0319 -0.0250   0.0903              11 20      0.4749
+     single recipe distance (d_best)    RANDOM_SEARCH/ROBUST                random-1  0.3545  0.4721    -0.1176 -0.1946  -0.0411              14 20      0.0107
+     single recipe distance (d_best)    RANDOM_SEARCH/ROBUST                lookup-1  0.3545  0.4526    -0.0980 -0.1945  -0.0075              14 20      0.0897
+         recipe set distance (d_min)    RANDOM_SEARCH/ROBUST                random-5  0.2626  0.3182    -0.0556 -0.1033  -0.0082              13 20      0.0400
+         recipe set distance (d_min)    RANDOM_SEARCH/ROBUST                lookup-5  0.2626  0.2731    -0.0105 -0.0517   0.0293              12 20      0.7285
+  distance to nearest training point    RANDOM_SEARCH/ROBUST RANDOM_SEARCH/SURROGATE  0.2292  0.2569    -0.0277 -0.0662   0.0139              14 20      0.1140
+         recipe set distance (d_min)    RANDOM_SEARCH/ROBUST RANDOM_SEARCH/SURROGATE  0.2626  0.3050    -0.0424 -0.1081   0.0179              11 20      0.2775
+prediction error of best recipe (nm)    RANDOM_SEARCH/ROBUST RANDOM_SEARCH/SURROGATE 12.4386 11.4246     1.0140  0.7141   1.3577               1 20      0.0001
+     single recipe distance (d_best)            SA/SURROGATE                random-1  0.4491  0.4721    -0.0230 -0.0873   0.0355               9 20      0.6215
+     single recipe distance (d_best)            SA/SURROGATE                lookup-1  0.4491  0.4526    -0.0034 -0.0960   0.0867               8 20      0.9563
+         recipe set distance (d_min)            SA/SURROGATE                random-5  0.4125  0.3182     0.0943  0.0352   0.1517               5 20      0.0064
+         recipe set distance (d_min)            SA/SURROGATE                lookup-5  0.4125  0.2731     0.1394  0.0708   0.2060               3 20      0.0010
+     single recipe distance (d_best)               SA/ROBUST                random-1  0.4433  0.4721    -0.0288 -0.0790   0.0203              12 20      0.3300
+     single recipe distance (d_best)               SA/ROBUST                lookup-1  0.4433  0.4526    -0.0093 -0.1118   0.0895               9 20      0.9563
+         recipe set distance (d_min)               SA/ROBUST                random-5  0.4289  0.3182     0.1107  0.0549   0.1659               7 20      0.0042
+         recipe set distance (d_min)               SA/ROBUST                lookup-5  0.4289  0.2731     0.1558  0.0983   0.2136               2 20      0.0001
+  distance to nearest training point               SA/ROBUST            SA/SURROGATE  0.2418  0.2808    -0.0389 -0.0891   0.0102              11 20      0.1893
+         recipe set distance (d_min)               SA/ROBUST            SA/SURROGATE  0.4289  0.4125     0.0164 -0.0334   0.0652              10 20      0.6215
+prediction error of best recipe (nm)               SA/ROBUST            SA/SURROGATE 12.9776 13.4091    -0.4315 -2.1491   1.1844               8 20      0.9273
