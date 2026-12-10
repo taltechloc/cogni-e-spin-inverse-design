@@ -55,13 +55,15 @@ class DifferentialEvolutionOptimizer(BaseOptimizer):
             new_fitness = fitness.copy()
             improved_global = False
 
+            batched = self.strategy == "rand/1/bin"
+            trials, trial_fitness_all = [], None
             for i in range(self.population_size):
                 # Mutation
-                if self.strategy == "rand/1/bin":
+                if batched:
                     idxs = [idx for idx in range(self.population_size) if idx != i]
                     a, b, c = population[self.rng.choice(idxs, 3, replace=False)]
                     mutant = a + self.mutation_factor * (b - c)
-                else:  # current-to-best/1/bin
+                else:  # current-to-best/1/bin uses the best solution as it improves
                     mutant = population[i] + self.mutation_factor * (best_solution - population[i])
 
                 mutant = np.clip(mutant, self.lower_bounds, self.upper_bounds)
@@ -72,17 +74,21 @@ class DifferentialEvolutionOptimizer(BaseOptimizer):
                     cross_points[self.rng.integers(0, self.dim)] = True
 
                 trial = np.where(cross_points, mutant, population[i])
+                if batched:
+                    # rand/1/bin trials depend only on the current population: score them together
+                    trials.append(trial)
+                    continue
+                self._select(i, trial, obj_fun(trial), fitness, new_population, new_fitness)
+                if new_fitness[i] < best_fitness:
+                    best_fitness, best_solution, improved_global = new_fitness[i], new_population[i].copy(), True
 
-                # Selection
-                trial_fitness = obj_fun(trial)
-                if trial_fitness < fitness[i]:
-                    new_population[i] = trial
-                    new_fitness[i] = trial_fitness
-
-                    if trial_fitness < best_fitness:
-                        best_fitness = trial_fitness
-                        best_solution = trial.copy()
-                        improved_global = True
+            if batched:
+                trials = np.array(trials)
+                trial_fitness_all = self.objective.evaluate_many(trials, target)
+                for i in range(self.population_size):
+                    self._select(i, trials[i], trial_fitness_all[i], fitness, new_population, new_fitness)
+                    if new_fitness[i] < best_fitness:
+                        best_fitness, best_solution, improved_global = new_fitness[i], new_population[i].copy(), True
 
             population = new_population
             fitness = new_fitness
@@ -117,6 +123,13 @@ class DifferentialEvolutionOptimizer(BaseOptimizer):
             n_iterations=len(cost_history),
             plots_data=plots_data
         )
+
+    @staticmethod
+    def _select(i, trial, trial_fitness, fitness, new_population, new_fitness):
+        """Greedy one-to-one selection: the trial replaces individual i if it is better."""
+        if trial_fitness < fitness[i]:
+            new_population[i] = trial
+            new_fitness[i] = trial_fitness
 
     @staticmethod
     def _normalise_strategy(name):
