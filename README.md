@@ -1,87 +1,118 @@
-# 🔬 eSpinID: Inverse Design Framework for Electrospun Nanofibers
+# eSpinID: inverse design of electrospinning process parameters
 
-**eSpinID** (**E**lectro**Spin**ning **I**nverse **D**esign) is a Python package that implements a robust, data-driven framework for predicting and controlling the diameter of electrospun nanofibers. It moves beyond traditional trial-and-error methods by integrating a high-fidelity surrogate model with advanced optimization techniques to determine the optimal process parameters for a specified target fiber diameter.
+[![CI](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml/badge.svg)](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-This package provides the code supporting the article:
+**eSpinID** (**E**lectro**Spin**ning **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
 
-Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
+Several different settings usually give the same diameter. So eSpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, an uncertainty estimate and its distance from the training data. Lab constraints are supported directly: you can fix a parameter (for example, a solution that is already prepared) or set instrument resolution (for example, 0.5 kV steps).
 
-The code as published with the article is tagged [`v1.0.0`](https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0). If you use eSpinID, please cite the article (see `CITATION.cff`).
+## Features
 
-## 🌟 Core Methodology
+- **Surrogates:** XGBoost, any scikit-learn-compatible regressor, or a bootstrap ensemble that adds predictive uncertainty.
+- **Seven optimisers behind one interface:** particle swarm (PSO), differential evolution (DE), genetic algorithm (GA), simulated annealing (SA), Bayesian optimisation (BO), random search and grid search.
+- **Objectives:** squared error to the target, or a robust objective that also penalises predictive variance and distance from the training data.
+- **Recipe sets:** every candidate evaluated is archived. Recipes within a tolerance of the target are kept, and the most mutually different ones are returned.
+- **Constraints:** fixed parameters and per-parameter step sizes.
+- **Evaluation:** held-out evaluation with replicas, t-based and bootstrap confidence intervals, timing and plots; optimiser hyperparameter tuning.
+- **Interfaces:** a Python API (`espinid.design`), a command-line tool (`espinid train`, `espinid design`) and JSON-configurable pipelines.
 
-The framework relies on a two-stage approach:
+## Installation
 
-1.  **Surrogate Modeling:** An **Extreme Gradient Boosting (XGBoost)** model acts as a reliable "digital twin," predicting the fiber diameter from four key process parameters. XGBoost delivered the highest predictive accuracy with a test $R^{2}$ of $0.890$.
-2.  **Inverse Optimization:** The trained XGBoost model is integrated with **Particle Swarm Optimization (PSO)**. The optimization routine finds the experimentally feasible input parameters that minimize the error between the model's prediction and the desired target diameter ($d_{target}$). In the article, PSO achieved the highest accuracy, with an $R^{2}$ of $0.991$ and a mean absolute error (MAE) of $\approx 1.777\text{ nm}$.
-
-## 💻 Installation
-
-### Prerequisites
-
-Python 3.10 or newer is required. Using a virtual environment is recommended.
+Python 3.10 or newer is required.
 
 ```bash
 git clone https://github.com/taltechloc/cogni-e-spin-inverse-design.git
 cd cogni-e-spin-inverse-design
-pip install -e .            # core package (import name: espinid)
-pip install -e ".[analysis]"  # optional: SHAP, seaborn and Jupyter for the notebooks
+pip install -e .                # core package (import name: espinid)
+pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
+pip install -e ".[dev]"         # optional: pytest and ruff
 ```
 
-### 💾 Data
+## Quick start
 
-The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See `data/README.md` for details and attribution.
+### Command line
 
-To refresh the data and recreate the development/test split used in the article:
+```bash
+python scripts/make_split.py                                    # data/dev.csv and data/test.csv
+espinid train --data data/dev.csv --out pva_model.joblib        # bootstrap ensemble of 20 XGBoost models
+espinid design --model pva_model.joblib --target 250 \
+    --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
+    --objective ROBUST --n-recipes 5 --out recipes.csv
+```
+
+### Python
+
+```python
+import pandas as pd
+from xgboost import XGBRegressor
+from espinid import BootstrapEnsemble, design
+
+dev = pd.read_csv("data/dev.csv")
+X, y = dev.drop(columns="diameter"), dev["diameter"]
+model = BootstrapEnsemble(XGBRegressor(n_estimators=200, learning_rate=0.05, max_depth=3, subsample=0.8),
+                          n_members=20).fit(X.values, y.values)
+
+recipes = design(model, target=250, bounds=X, fixed={"concentration": 10},
+                 steps={"distance": 0.5, "voltage": 0.5, "flow_rate": 0.05},
+                 objective="ROBUST", objective_params={"uncertainty_weight": 1.0, "domain_weight": 100.0},
+                 reference_X=X.values, n_recipes=5)
+print(recipes)   # parameters, predicted, abs_error, predicted_std, data_distance
+```
+
+A runnable version is in [`examples/quickstart.py`](examples/quickstart.py).
+
+## Data
+
+The 96 PVA experiments of Ziabari et al. (2010) are included in `data/`. They are extracted from the open [electrospinning-data.org](https://electrospinning-data.org) database (release v5, [doi:10.5281/zenodo.25019659](https://doi.org/10.5281/zenodo.25019659), CC BY 4.0). See [`data/README.md`](data/README.md) for attribution.
 
 ```bash
 python scripts/fetch_esd_data.py   # download the latest release and extract the Ziabari subset
-python scripts/make_split.py       # data/dev.csv (76 rows) and data/test.csv (20 rows)
+python scripts/make_split.py       # the development/test split of the original study (76/20 rows)
 ```
 
-Columns of `data/ziabari2010_pva.csv`:
+| Column | Description |
+|---|---|
+| `concentration` | solution concentration (wt%) |
+| `distance` | tip-to-collector distance (cm) |
+| `voltage` | applied voltage (kV) |
+| `flow_rate` | feed rate (mL/h) |
+| `diameter` | average fibre diameter (nm), the target |
 
-| Feature Name | Description                              |
-|--------------|------------------------------------------|
-| concentration | Solution Concentration (wt%)             |
-| distance      | Tip-to-Collector Distance (cm)           |
-| voltage       | Applied Voltage (kV)                     |
-| flow_rate     | Feed Rate (mL/h)                         |
-| diameter      | Target Output (Average Fiber Diameter (nm)) |
+## Reproducing the studies
 
-### 🧪 Reproducing Manuscript Figures and Tables
-All scripts necessary to rerun the full analysis, including EDA, regression model benchmarking, and optimization, are located in the `paper/` folder. Run every held-out evaluation with `python paper/run_all.py`, or a single one from its own directory, for example `cd paper/pso && python pso_eval.py`.
+| What | How |
+|---|---|
+| Held-out evaluation of all seven optimisers | `python paper/run_all.py` (results in `paper/<optimizer>/`) |
+| Optimiser hyperparameter tuning | `cd paper/pso && python pso_parameter_tuning.py` (likewise for the others) |
+| EDA, regressor benchmark, SHAP | notebooks in `paper/` (needs the `[analysis]` extra) |
+| Parameter-recovery study | `python paper/extension/recovery_study.py` |
+| Worked example and figures | `python paper/extension/worked_example.py && python paper/extension/make_figures.py` |
 
-This folder contains:
+The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0). See [`CHANGELOG.md`](CHANGELOG.md) for later corrections, which change some of the optimiser results.
 
-Run Codes: Scripts to execute the core inverse design workflow.
+## Project layout
 
-Jupyter Notebooks (.ipynb): Files containing the Exploratory Data Analysis (EDA) and benchmarking of the eleven regression models (Table 3, Figure 6).
+```
+src/espinid/        the package: models, objectives, optimizers, design API, CLI, evaluation
+data/               dataset and attribution
+scripts/            data download and train/test split
+paper/              scripts, configs, results and notebooks of the studies
+tests/              pytest suite
+```
 
-Log Files: Detailed output logs for the optimization performance comparison.
+## Citation
 
-The full analysis workflow includes:
+If you use eSpinID, please cite:
 
-Training and 5-fold cross-validation of all eleven regression models.
+Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
 
-SHAP analysis on the XGBoost model (Figure 7), which confirmed applied voltage and solution concentration as the most influential factors.
+Machine-readable metadata are in [`CITATION.cff`](CITATION.cff).
 
-Hyperparameter tuning and comparison of all seven optimization methods.
+## Contributing
 
-### 🔗 Code and Data Availability
+Bug reports and pull requests are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-#### Code Repository
-The code for this study is publicly available on GitHub at:
+## Authors and funding
 
-https://github.com/taltechloc/cogni-e-spin-inverse-design.git
-#### Data Source
-The experimental data (96 trials on poly(vinyl alcohol) or PVA) used to train the surrogate model was sourced from:
-
-Ziabari, M., Mottaghitalab, V. & Haghi, A. process. A new approach for optimization of electrospun nanofiber formation process. Korean J. Chem. Eng.
-
- 27(1), 340–354 (2010). https://doi.org/10.1007/s11814-009-0309-1 
-
-### 📜 Authors and Funding
-Authors: Mehrab Mahdian, Ferenc Ender, and Tamas Pardy.
-
-Funding: This study was funded by Estonian Research Council PSG897.
+Mehrab Mahdian, Ferenc Ender and Tamas Pardy. Funded by the Estonian Research Council (grant PSG897).
