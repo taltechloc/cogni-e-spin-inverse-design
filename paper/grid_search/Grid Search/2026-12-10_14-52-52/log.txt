@@ -1,0 +1,199 @@
+=== Held-Out Evaluation ===
+Samples: 20  Replicas per sample: 5
+
+--- Sample 0 (Test index 0) ---
+Target: 342.45
+Replica 1 | Predicted: 322.5660400390625 | Final cost: 3012.934205960133 | Time: 0.2044s
+Replica 2 | Predicted: 322.5911865234375 | Final cost: 2008.2891382285943 | Time: 0.1489s
+Replica 3 | Predicted: 308.6110534667969 | Final cost: 2696.5927562662946 | Time: 0.1477s
+Replica 4 | Predicted: 320.2715759277344 | Final cost: 1576.2963712370886 | Time: 0.1473s
+Replica 5 | Predicted: 322.5911865234375 | Final cost: 2172.7126176431393 | Time: 0.1528s
+Sample 0 aggregated: Mean prediction: 319.326208 | Std: 6.072992 | 95% CI: [311.785593, 326.866824] | Abs error (mean pred): 23.123792
+
+--- Sample 1 (Test index 1) ---
+Target: 337.88
+Replica 1 | Predicted: 320.2715759277344 | Final cost: 1670.520483779583 | Time: 0.1439s
+Replica 2 | Predicted: 322.5660400390625 | Final cost: 1981.3882966196277 | Time: 0.1460s
+Replica 3 | Predicted: 312.4951171875 | Final cost: 1079.3177177147802 | Time: 0.1768s
+Replica 4 | Predicted: 320.2715759277344 | Final cost: 378.883727062629 | Time: 0.1471s
+Replica 5 | Predicted: 322.5660400390625 | Final cost: 970.1054863763837 | Time: 0.1532s
+Sample 1 aggregated: Mean prediction: 319.634070 | Std: 4.152420 | 95% CI: [314.478159, 324.789980] | Abs error (mean pred): 18.245930
+
+--- Sample 2 (Test index 2) ---
+Target: 278.4
+Replica 1 | Predicted: 278.35589599609375 | Final cost: 483.50590009103297 | Time: 0.1466s
+Replica 2 | Predicted: 278.35589599609375 | Final cost: 545.5516488982745 | Time: 0.1462s
+Replica 3 | Predicted: 278.8431701660156 | Final cost: 519.078267946505 | Time: 0.1471s
+Replica 4 | Predicted: 278.8431701660156 | Final cost: 1098.5833998273822 | Time: 0.1442s
+Replica 5 | Predicted: 277.23602294921875 | Final cost: 1098.5833998273822 | Time: 0.1465s
+Sample 2 aggregated: Mean prediction: 278.326831 | Std: 0.656651 | 95% CI: [277.511491, 279.142171] | Abs error (mean pred): 0.073169
+
+--- Sample 3 (Test index 3) ---
+Target: 260.71
+Replica 1 | Predicted: 260.4603271484375 | Final cost: 1423.156173585442 | Time: 0.1867s
+Replica 2 | Predicted: 260.4603271484375 | Final cost: 1266.1486920189732 | Time: 0.3891s
+Replica 3 | Predicted: 260.4603271484375 | Final cost: 1567.5995167768003 | Time: 0.3336s
+Replica 4 | Predicted: 260.4603271484375 | Final cost: 1840.4193712868666 | Time: 0.1719s
+Replica 5 | Predicted: 260.4603271484375 | Final cost: 1301.51931907814 | Time: 0.1604s
+Sample 3 aggregated: Mean prediction: 260.460327 | Std: 0.000000 | 95% CI: [260.460327, 260.460327] | Abs error (mean pred): 0.249673
+
+--- Sample 4 (Test index 4) ---
+Target: 228.21
+Replica 1 | Predicted: 227.30691528320312 | Final cost: 7519.023092798377 | Time: 0.1544s
+Replica 2 | Predicted: 227.5031280517578 | Final cost: 6474.38326354861 | Time: 0.2293s
+Replica 3 | Predicted: 227.05712890625 | Final cost: 4389.451994939245 | Time: 0.1477s
+Replica 4 | Predicted: 227.30691528320312 | Final cost: 4450.160817096616 | Time: 0.1496s
+Replica 5 | Predicted: 228.34140014648438 | Final cost: 5577.728053898399 | Time: 0.1577s
+Sample 4 aggregated: Mean prediction: 227.503098 | Std: 0.494625 | 95% CI: [226.888940, 228.117255] | Abs error (mean pred): 0.706902
+
+--- Sample 5 (Test index 5) ---
+Target: 334.54
+Replica 1 | Predicted: 322.5911865234375 | Final cost: 1377.8288386762142 | Time: 0.1548s
+Replica 2 | Predicted: 320.2715759277344 | Final cost: 2117.588920504302 | Time: 0.1639s
+Replica 3 | Predicted: 308.6110534667969 | Final cost: 1645.6203855542717 | Time: 0.1579s
+Replica 4 | Predicted: 322.5911865234375 | Final cost: 1107.4071945043404 | Time: 0.1517s
+Replica 5 | Predicted: 322.5911865234375 | Final cost: 1458.6557056854542 | Time: 0.1785s
+Sample 5 aggregated: Mean prediction: 319.331238 | Std: 6.076356 | 95% CI: [311.786446, 326.876030] | Abs error (mean pred): 15.208762
+
+--- Sample 6 (Test index 6) ---
+Target: 272.24
+Replica 1 | Predicted: 272.2862548828125 | Final cost: 742.9415951378724 | Time: 0.1692s
+Replica 2 | Predicted: 272.2862548828125 | Final cost: 675.4878570188663 | Time: 0.1770s
+Replica 3 | Predicted: 272.2862548828125 | Final cost: 887.3067335433221 | Time: 0.1970s
+Replica 4 | Predicted: 272.2862548828125 | Final cost: 640.0235615489464 | Time: 0.2328s
+Replica 5 | Predicted: 272.2862548828125 | Final cost: 818.715285369352 | Time: 0.1970s
+Sample 6 aggregated: Mean prediction: 272.286255 | Std: 0.000000 | 95% CI: [272.286255, 272.286255] | Abs error (mean pred): 0.046255
+
+--- Sample 7 (Test index 7) ---
+Target: 249.42
+Replica 1 | Predicted: 248.09036254882812 | Final cost: 2675.730604771967 | Time: 0.2218s
+Replica 2 | Predicted: 248.09036254882812 | Final cost: 3628.5906694152413 | Time: 0.2113s
+Replica 3 | Predicted: 249.5190887451172 | Final cost: 3465.7189675553723 | Time: 0.2176s
+Replica 4 | Predicted: 248.09036254882812 | Final cost: 2641.0438324471766 | Time: 0.2097s
+Replica 5 | Predicted: 249.5190887451172 | Final cost: 3560.9749879056794 | Time: 0.1974s
+Sample 7 aggregated: Mean prediction: 248.661853 | Std: 0.782546 | 95% CI: [247.690194, 249.633512] | Abs error (mean pred): 0.758147
+
+--- Sample 8 (Test index 8) ---
+Target: 232.62
+Replica 1 | Predicted: 232.9633026123047 | Final cost: 4170.687775436527 | Time: 0.2431s
+Replica 2 | Predicted: 232.9633026123047 | Final cost: 4453.498411273296 | Time: 0.2133s
+Replica 3 | Predicted: 234.20289611816406 | Final cost: 4001.349000761433 | Time: 0.1881s
+Replica 4 | Predicted: 234.20289611816406 | Final cost: 5875.328804178734 | Time: 0.2547s
+Replica 5 | Predicted: 232.9633026123047 | Final cost: 4286.301774700407 | Time: 0.2089s
+Sample 8 aggregated: Mean prediction: 233.459140 | Std: 0.678953 | 95% CI: [232.616108, 234.302172] | Abs error (mean pred): 0.839140
+
+--- Sample 9 (Test index 9) ---
+Target: 238.63
+Replica 1 | Predicted: 238.78021240234375 | Final cost: 3844.0696490161863 | Time: 0.2047s
+Replica 2 | Predicted: 238.1878662109375 | Final cost: 6067.138021035083 | Time: 0.1942s
+Replica 3 | Predicted: 239.3836669921875 | Final cost: 3942.878900431915 | Time: 0.2025s
+Replica 4 | Predicted: 240.11166381835938 | Final cost: 3897.184171645566 | Time: 0.1993s
+Replica 5 | Predicted: 238.78021240234375 | Final cost: 5208.024295897371 | Time: 0.2585s
+Sample 9 aggregated: Mean prediction: 239.048724 | Std: 0.729263 | 95% CI: [238.143224, 239.954225] | Abs error (mean pred): 0.418724
+
+--- Sample 10 (Test index 10) ---
+Target: 297.65
+Replica 1 | Predicted: 298.35308837890625 | Final cost: 362.166214215421 | Time: 0.1968s
+Replica 2 | Predicted: 295.8943786621094 | Final cost: 121.84338875100019 | Time: 0.1950s
+Replica 3 | Predicted: 298.174072265625 | Final cost: 91.21370090237527 | Time: 0.1961s
+Replica 4 | Predicted: 295.023193359375 | Final cost: 230.66583957756538 | Time: 0.1864s
+Replica 5 | Predicted: 300.1770324707031 | Final cost: 125.22921241711826 | Time: 0.2623s
+Sample 10 aggregated: Mean prediction: 297.524353 | Std: 2.065082 | 95% CI: [294.960215, 300.088492] | Abs error (mean pred): 0.125647
+
+--- Sample 11 (Test index 11) ---
+Target: 256.11
+Replica 1 | Predicted: 255.15525817871094 | Final cost: 2771.631992327238 | Time: 0.3006s
+Replica 2 | Predicted: 257.0456237792969 | Final cost: 2734.6278896012677 | Time: 0.2001s
+Replica 3 | Predicted: 257.0456237792969 | Final cost: 2058.78600484816 | Time: 0.2243s
+Replica 4 | Predicted: 253.60890197753906 | Final cost: 1920.5318317519402 | Time: 0.2161s
+Replica 5 | Predicted: 256.72119140625 | Final cost: 3066.1404467079315 | Time: 0.2629s
+Sample 11 aggregated: Mean prediction: 255.915320 | Std: 1.508464 | 95% CI: [254.042314, 257.788326] | Abs error (mean pred): 0.194680
+
+--- Sample 12 (Test index 12) ---
+Target: 196.63
+Replica 1 | Predicted: 198.2165069580078 | Final cost: 14939.81113693405 | Time: 0.2075s
+Replica 2 | Predicted: 198.2165069580078 | Final cost: 10080.491811380089 | Time: 0.1852s
+Replica 3 | Predicted: 196.902099609375 | Final cost: 11836.938637692816 | Time: 0.1806s
+Replica 4 | Predicted: 196.902099609375 | Final cost: 12674.262385276632 | Time: 0.1766s
+Replica 5 | Predicted: 196.902099609375 | Final cost: 10004.132164311894 | Time: 0.1630s
+Sample 12 aggregated: Mean prediction: 197.427863 | Std: 0.719931 | 95% CI: [196.533951, 198.321774] | Abs error (mean pred): 0.797863
+
+--- Sample 13 (Test index 13) ---
+Target: 232.08
+Replica 1 | Predicted: 234.06280517578125 | Final cost: 4235.749150398018 | Time: 0.2424s
+Replica 2 | Predicted: 232.9633026123047 | Final cost: 4356.17062040353 | Time: 0.1711s
+Replica 3 | Predicted: 229.68601989746094 | Final cost: 4604.863097663539 | Time: 0.1640s
+Replica 4 | Predicted: 234.20289611816406 | Final cost: 5690.417916461233 | Time: 0.1693s
+Replica 5 | Predicted: 230.43589782714844 | Final cost: 4071.9658985553233 | Time: 0.1593s
+Sample 13 aggregated: Mean prediction: 232.270184 | Std: 2.089964 | 95% CI: [229.675152, 234.865217] | Abs error (mean pred): 0.190184
+
+--- Sample 14 (Test index 14) ---
+Target: 264.86
+Replica 1 | Predicted: 264.3382568359375 | Final cost: 1267.7604666058994 | Time: 0.1602s
+Replica 2 | Predicted: 264.3382568359375 | Final cost: 2078.4988138177887 | Time: 0.1868s
+Replica 3 | Predicted: 264.3382568359375 | Final cost: 1044.9472663878055 | Time: 0.3656s
+Replica 4 | Predicted: 264.3382568359375 | Final cost: 975.372772654012 | Time: 0.2766s
+Replica 5 | Predicted: 264.3382568359375 | Final cost: 1913.5175858496402 | Time: 0.2819s
+Sample 14 aggregated: Mean prediction: 264.338257 | Std: 0.000000 | 95% CI: [264.338257, 264.338257] | Abs error (mean pred): 0.521743
+
+--- Sample 15 (Test index 15) ---
+Target: 231.34
+Replica 1 | Predicted: 229.68601989746094 | Final cost: 4900.5555691819145 | Time: 0.2635s
+Replica 2 | Predicted: 232.39208984375 | Final cost: 6054.30092141154 | Time: 0.2339s
+Replica 3 | Predicted: 229.68601989746094 | Final cost: 5927.498699345812 | Time: 0.2251s
+Replica 4 | Predicted: 232.9633026123047 | Final cost: 4850.211381492541 | Time: 0.1837s
+Replica 5 | Predicted: 229.68601989746094 | Final cost: 4129.43622537218 | Time: 0.1803s
+Sample 15 aggregated: Mean prediction: 230.882690 | Std: 1.651007 | 95% CI: [228.832695, 232.932686] | Abs error (mean pred): 0.457310
+
+--- Sample 16 (Test index 16) ---
+Target: 219.76
+Replica 1 | Predicted: 219.1094970703125 | Final cost: 6021.653686036614 | Time: 0.1682s
+Replica 2 | Predicted: 218.0000457763672 | Final cost: 5717.278418243277 | Time: 0.1545s
+Replica 3 | Predicted: 219.1094970703125 | Final cost: 5963.930747978845 | Time: 0.1574s
+Replica 4 | Predicted: 219.1094970703125 | Final cost: 5864.647883040456 | Time: 0.1695s
+Replica 5 | Predicted: 219.1094970703125 | Final cost: 7785.13969432946 | Time: 0.1589s
+Sample 16 aggregated: Mean prediction: 218.887607 | Std: 0.496162 | 95% CI: [218.271541, 219.503673] | Abs error (mean pred): 0.872393
+
+--- Sample 17 (Test index 17) ---
+Target: 224.38
+Replica 1 | Predicted: 224.96713256835938 | Final cost: 5142.203308893516 | Time: 0.1497s
+Replica 2 | Predicted: 224.25851440429688 | Final cost: 7246.692503684833 | Time: 0.1520s
+Replica 3 | Predicted: 224.96713256835938 | Final cost: 4930.996018570983 | Time: 0.2107s
+Replica 4 | Predicted: 224.96713256835938 | Final cost: 5787.550187020774 | Time: 0.1513s
+Replica 5 | Predicted: 224.96713256835938 | Final cost: 4930.996018570984 | Time: 0.1502s
+Sample 17 aggregated: Mean prediction: 224.825409 | Std: 0.316904 | 95% CI: [224.431921, 225.218897] | Abs error (mean pred): 0.445409
+
+--- Sample 18 (Test index 18) ---
+Target: 306.28
+Replica 1 | Predicted: 310.78680419921875 | Final cost: 197.9497374578079 | Time: 0.1570s
+Replica 2 | Predicted: 298.174072265625 | Final cost: 191.55714397560908 | Time: 0.1671s
+Replica 3 | Predicted: 312.50347900390625 | Final cost: 345.6290060867506 | Time: 0.1646s
+Replica 4 | Predicted: 311.31463623046875 | Final cost: 103.72839241919591 | Time: 0.1551s
+Replica 5 | Predicted: 300.1770324707031 | Final cost: 171.46801840377566 | Time: 0.1675s
+Sample 18 aggregated: Mean prediction: 306.591205 | Std: 6.834811 | 95% CI: [298.104666, 315.077744] | Abs error (mean pred): 0.311205
+
+--- Sample 19 (Test index 19) ---
+Target: 247.57
+Replica 1 | Predicted: 246.57293701171875 | Final cost: 2495.638463060811 | Time: 0.1493s
+Replica 2 | Predicted: 248.09036254882812 | Final cost: 3691.5435977748707 | Time: 0.1635s
+Replica 3 | Predicted: 248.09036254882812 | Final cost: 2238.7799925161944 | Time: 0.1549s
+Replica 4 | Predicted: 247.50144958496094 | Final cost: 3472.8227337797034 | Time: 0.1568s
+Replica 5 | Predicted: 247.50144958496094 | Final cost: 2707.8711388530505 | Time: 0.1541s
+Sample 19 aggregated: Mean prediction: 247.551312 | Std: 0.621156 | 95% CI: [246.780045, 248.322580] | Abs error (mean pred): 0.018688
+Candidate DataFrame saved to Grid Search/2026-12-10_14-52-52/candidates.csv
+Targets saved to Grid Search/2026-12-10_14-52-52/targets.csv
+Candidate time summary saved to Grid Search/2026-12-10_14-52-52/candidate_time_summary.csv
+
+=== Held-out Evaluation Summary ===
+Samples: 20  Replicas per sample: 5
+R²:   0.967 ± 0.013 [0.941, 0.999]
+RMSE: 6.959 ± 2.369 [0.516, 10.970]
+MAE:  3.172 ± 1.505 [0.496, 6.441]
+
+(Bootstrap percentile 95% CIs)
+R² pct CI: [0.9413, 0.9993]
+RMSE pct CI: [0.5162, 10.9703]
+MAE pct CI: [0.4960, 6.4408]
+
+Overall candidate evaluation time (all replicas & samples): 0.1901 ± 0.0476 sec
+Total optimizer evaluation run time: 19.62 sec
