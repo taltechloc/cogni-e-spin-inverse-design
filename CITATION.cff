@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article below."
+title: "eSpinID: inverse design of electrospinning process parameters"
+type: software
+authors:
+  - given-names: Mehrab
+    family-names: Mahdian
+  - given-names: Ferenc
+    family-names: Ender
+  - given-names: Tamas
+    family-names: Pardy
+license: MIT
+repository-code: "https://github.com/taltechloc/cogni-e-spin-inverse-design"
+keywords:
+  - electrospinning
+  - nanofibers
+  - inverse design
+  - surrogate model
+  - optimization
+preferred-citation:
+  type: article
+  title: "A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers"
+  authors:
+    - given-names: Mehrab
+      family-names: Mahdian
+    - given-names: Ferenc
+      family-names: Ender
+    - given-names: Tamas
+      family-names: Pardy
+  journal: "Scientific Reports"
+  volume: 16
+  issue: 1
+  start: 11034
+  year: 2026
+  doi: "10.1038/s41598-026-40692-3"

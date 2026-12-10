@@ -2,15 +2,18 @@
 
 **eSpinID** (**E**lectro**Spin**ning **I**nverse **D**esign) is a Python package that implements a robust, data-driven framework for predicting and controlling the diameter of electrospun nanofibers. It moves beyond traditional trial-and-error methods by integrating a high-fidelity surrogate model with advanced optimization techniques to determine the optimal process parameters for a specified target fiber diameter.
 
-This package provides the core code supporting the findings in the manuscript:
+This package provides the code supporting the article:
 
-Inverse Design of Electrospun Nanofibers: An XGBoost and PSO Framework for Targeted Diameter Control.
+Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
+
+The code as published with the article is tagged [`v1.0.0`](https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0). If you use eSpinID, please cite the article (see `CITATION.cff`).
+
 ## 🌟 Core Methodology
 
 The framework relies on a two-stage approach:
 
-1.  **Surrogate Modeling:** An **Extreme Gradient Boosting (XGBoost)** model acts as a reliable "digital twin," predicting the fiber diameter from four key process parameters. XGBoost delivered the highest predictive accuracy with a testing $R^{2}$ of $0.896 \pm 0.06$.
-2.  **Inverse Optimization:** The trained XGBoost model is integrated with **Particle Swarm Optimization (PSO)**. The optimization routine finds the experimentally feasible input parameters that minimize the error between the model's prediction and the desired target diameter ($d_{target}$). PSO achieved the highest accuracy with an $R^{2}$ of $0.9942$ and a Mean Absolute Error (MAE) of $\approx 1.16\text{ nm}$.
+1.  **Surrogate Modeling:** An **Extreme Gradient Boosting (XGBoost)** model acts as a reliable "digital twin," predicting the fiber diameter from four key process parameters. XGBoost delivered the highest predictive accuracy with a test $R^{2}$ of $0.890$.
+2.  **Inverse Optimization:** The trained XGBoost model is integrated with **Particle Swarm Optimization (PSO)**. The optimization routine finds the experimentally feasible input parameters that minimize the error between the model's prediction and the desired target diameter ($d_{target}$). In the article, PSO achieved the highest accuracy, with an $R^{2}$ of $0.991$ and a mean absolute error (MAE) of $\approx 1.777\text{ nm}$.
 
 ## 💻 Installation
 
@@ -47,7 +50,7 @@ Columns of `data/ziabari2010_pva.csv`:
 | diameter      | Target Output (Average Fiber Diameter (nm)) |
 
 ### 🧪 Reproducing Manuscript Figures and Tables
-All scripts necessary to rerun the full analysis, including EDA, regression model benchmarking, and optimization, are located in the `paper/` folder. Run each optimizer script from its own directory, for example `cd paper/pso && python pso_eval.py`.
+All scripts necessary to rerun the full analysis, including EDA, regression model benchmarking, and optimization, are located in the `paper/` folder. Run every held-out evaluation with `python paper/run_all.py`, or a single one from its own directory, for example `cd paper/pso && python pso_eval.py`.
 
 This folder contains:
 
