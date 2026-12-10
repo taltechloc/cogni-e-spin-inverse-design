@@ -1,0 +1,19 @@
+{
+  "source": "https://electrospinning-data.org",
+  "version": "v5",
+  "version_id": 8,
+  "version_created": "2026-12-09T17:29:14",
+  "dataset_doi": "10.5281/zenodo.25019659",
+  "license": "CC BY 4.0",
+  "record_count": 1081,
+  "downloaded_utc": "2026-12-10T12:14:24+00:00",
+  "filter": {
+    "doi": "10.1007/s11814-009-0309-1",
+    "rows": 96
+  },
+  "sha256": {
+    "esd_v5_full.csv": "bab81eb4d49bf25312dea17a04822ff548a18eac31b8421f24211d457aa68f97",
+    "ziabari2010_pva_full.csv": "108dbbd3c171508654a39c12c1c585750b6293a87f1145306d1805952dd7c747",
+    "ziabari2010_pva.csv": "37b92a9fc975131fd08d88fced57e4f04793cdc32288572ca07e7b66e41d4d1c"
+  }
+}
