@@ -1,0 +1,2 @@
+main/data/*.csv -text
+main/data/*.json -text
