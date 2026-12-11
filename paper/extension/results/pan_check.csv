@@ -1,0 +1,4 @@
+check,r2,mae,rmse,baseline_mae,n_rows,n_settings,n_splits
+"unseen settings (5-fold, replicates grouped)",0.6802465575501682,18.334154012126305,28.977010348779878,45.10100039499671,62,55.0,5.0
+unseen study (leave one study out),-1.260718850016311,,,,62,,
+"unseen settings, without ethanol-bath study",0.46427401754207565,20.966817656017486,32.39647623466735,39.22240471946354,42,36.0,5.0

@@ -1,13 +1,21 @@
 """Screen the electrospinning-data.org release for further datasets suitable for inverse design.
 
-A dataset qualifies for four-parameter design of fibre diameter if it comes from one source
-(one DOI), contains a single polymer, has concentration, distance, voltage, flow rate and
-diameter for every row, varies all four inputs, and has at least MIN_ROWS rows. Each
-qualifying dataset is then cross-validated on unseen settings with the default eSpinID
-surrogate (20-member bootstrap ensemble of XGBoost models), exactly as `espinid train` does.
+Inputs are concentration, tip-to-collector distance, voltage and flow rate; the output is
+fibre diameter. Only records with a single polymer, all five values present and the
+concentration given in wt% are used, so that concentrations are comparable across studies.
 
-Writes results/dataset_screen.csv (every single-polymer source with >= MIN_ROWS complete rows,
-with the reason it was excluded or its cross-validation scores).
+Two kinds of candidate dataset are screened:
+
+    single study   one DOI with at least MIN_ROWS records
+    pooled         all qualifying records of one polymer, across studies, at least MIN_ROWS
+
+A candidate is excluded if one of the four inputs is constant. Otherwise the default
+eSpinID surrogate (20-member bootstrap ensemble of XGBoost models) is cross-validated on
+unseen settings exactly as `espinid train` does (replicates kept in one fold). Pooled
+datasets are also tested on unseen studies (leave one study out, for studies with at least
+5 records), which shows whether the model transfers to a laboratory it has not seen.
+
+Writes results/dataset_screen.csv.
 
 Usage:
     python scripts/fetch_esd_data.py          # provides data/esd_v5_full.csv
@@ -16,6 +24,7 @@ Usage:
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from xgboost import XGBRegressor
 
@@ -32,30 +41,65 @@ COLUMNS = {"concentration": "concentration", "tip_collector_distance_cm": "dista
 INPUTS = ["concentration", "distance", "voltage", "flow_rate"]
 
 
-def main():
-    raw = pd.read_csv(RELEASE, low_memory=False)
-    single = raw[raw["polymer_2"].isna()].dropna(subset=list(COLUMNS)).rename(columns=COLUMNS)
-    rows = []
-    for (polymer, doi), g in single.groupby(["polymer_1", "doi"]):
-        if len(g) < MIN_ROWS:
-            continue
-        fixed = [c for c in INPUTS if g[c].nunique() < 2]
-        row = {"polymer": polymer, "doi": doi, "n_rows": len(g), "n_settings": len(g[INPUTS].drop_duplicates()),
-               "diameter_min": g["diameter"].min(), "diameter_max": g["diameter"].max()}
-        if fixed:
-            row["status"] = "excluded: constant " + ", ".join(fixed)
-        else:
-            model = BootstrapEnsemble(XGBRegressor(**XGB_DEFAULTS, n_jobs=1), n_members=20, seed=0)
-            report = cross_validate(model, g[INPUTS].to_numpy(float), g["diameter"].to_numpy(float))
-            row.update({k: report[k] for k in ("r2", "mae", "baseline_mae", "n_splits")})
-            row["status"] = "reliable" if report["r2"] >= MIN_R2 else f"unreliable (R2 < {MIN_R2:g})"
-        rows.append(row)
+def model():
+    return BootstrapEnsemble(XGBRegressor(**XGB_DEFAULTS, n_jobs=1), n_members=20, seed=0)
 
-    out = pd.DataFrame(rows).sort_values("n_rows", ascending=False)
+
+def qualifying_records(path=RELEASE):
+    raw = pd.read_csv(path, low_memory=False)
+    rec = raw[raw["polymer_2"].isna() & (raw["concentration_unit"] == "wt%")]
+    rec = rec.dropna(subset=list(COLUMNS)).rename(columns=COLUMNS)
+    # a few records have no DOI: identify their study by publication title
+    return rec.assign(doi=rec["doi"].fillna(rec["publication_title"]).fillna("unknown study").astype(str))
+
+
+def leave_study_out_r2(g, min_rows=5):
+    X, y = g[INPUTS].to_numpy(float), g["diameter"].to_numpy(float)
+    studies = g["doi"].to_numpy()
+    pred = np.full_like(y, np.nan)
+    for s in np.unique(studies):
+        test = studies == s
+        if test.sum() < min_rows or (~test).sum() < min_rows:
+            continue
+        pred[test] = model().fit(X[~test], y[~test]).predict(X[test])
+    ok = ~np.isnan(pred)
+    if ok.sum() == 0:
+        return np.nan
+    return 1 - np.sum((y[ok] - pred[ok]) ** 2) / np.sum((y[ok] - y[ok].mean()) ** 2)
+
+
+def screen(g, kind, polymer, label):
+    row = {"kind": kind, "polymer": polymer, "source": label, "n_studies": g["doi"].nunique(), "n_rows": len(g),
+           "n_settings": len(g[INPUTS].drop_duplicates()),
+           "solvents": "; ".join(sorted(g["solvents"].astype(str).unique()))[:60],
+           "diameter_min": g["diameter"].min(), "diameter_max": g["diameter"].max()}
+    fixed = [c for c in INPUTS if g[c].nunique() < 2]
+    if fixed:
+        row["status"] = "excluded: constant " + ", ".join(fixed)
+        return row
+    report = cross_validate(model(), g[INPUTS].to_numpy(float), g["diameter"].to_numpy(float))
+    row.update({"r2": report["r2"], "mae": report["mae"], "baseline_mae": report["baseline_mae"]})
+    if row["n_studies"] > 1:
+        row["r2_unseen_study"] = leave_study_out_r2(g)
+    row["status"] = "reliable" if report["r2"] >= MIN_R2 else f"unreliable (R2 < {MIN_R2:g})"
+    return row
+
+
+def main():
+    rec = qualifying_records()
+    rows = []
+    for (polymer, doi), g in rec.groupby(["polymer_1", "doi"]):
+        if len(g) >= MIN_ROWS:
+            rows.append(screen(g, "single study", polymer, doi))
+    for polymer, g in rec.groupby("polymer_1"):
+        if len(g) >= MIN_ROWS and g["doi"].nunique() > 1:
+            rows.append(screen(g, "pooled", polymer, f"{g['doi'].nunique()} studies"))
+
+    out = pd.DataFrame(rows).sort_values(["kind", "n_rows"], ascending=[False, False])
     (HERE / "results").mkdir(exist_ok=True)
     out.to_csv(HERE / "results" / "dataset_screen.csv", index=False)
-    with pd.option_context("display.width", 200, "display.max_columns", 20, "display.max_colwidth", 40):
-        print(out.round(3).to_string(index=False))
+    with pd.option_context("display.width", 250, "display.max_columns", 20, "display.max_colwidth", 34):
+        print(out.drop(columns=["solvents"]).round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

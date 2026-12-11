@@ -9,7 +9,8 @@
 - `ModelBundle`: a trained model saved with its feature names, bounds, training inputs and package versions.
 - Command-line interface: `espinid train`, `espinid design`.
 - `espinid.validation`: cross-validation on unseen settings (replicates kept in one fold). `espinid train` runs it by default, stores the report in the model bundle and warns below R² = 0.5; `espinid design` repeats the warning; `--strict` makes training fail.
-- `paper/extension/screen_datasets.py`: screens the data release for further datasets suitable for four-parameter design.
+- `paper/extension/screen_datasets.py`: screens the data release for datasets suitable for four-parameter design, single studies and polymers pooled across studies (concentration in wt%), including a leave-one-study-out test.
+- `paper/extension/pan_study.py`: model check, parameter recovery and a worked example on polyacrylonitrile pooled from four studies.
 - Dataset from electrospinning-data.org (release v5, CC BY 4.0), with `scripts/fetch_esd_data.py` and `scripts/make_split.py`; the split reproduces the original held-out set exactly.
 - Parameter-recovery study and worked example (`paper/extension/`).
 - pytest suite, GitHub Actions CI, ruff, `CITATION.cff`, `paper/run_all.py`.

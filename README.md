@@ -91,6 +91,7 @@ python scripts/make_split.py       # the development/test split of the original 
 | EDA, regressor benchmark, SHAP | notebooks in `paper/` (needs the `[analysis]` extra) |
 | Parameter-recovery study | `python paper/extension/recovery_study.py && python paper/extension/analyze_recovery.py` |
 | Screening the data release for further datasets | `python paper/extension/screen_datasets.py` |
+| Second polymer system (PAN, four studies): model check, recovery, worked example | `python paper/extension/pan_study.py` |
 | Worked example and figures | `python paper/extension/worked_example.py && python paper/extension/make_figures.py` |
 
 The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0). See [`CHANGELOG.md`](CHANGELOG.md) for later corrections, which change some of the optimiser results.
