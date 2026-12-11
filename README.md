@@ -15,6 +15,7 @@ Several different settings usually give the same diameter. So eSpinID returns a 
 - **Recipe sets:** every candidate evaluated is archived. Recipes within a tolerance of the target are kept, and the most mutually different ones are returned.
 - **Constraints:** fixed parameters and per-parameter step sizes.
 - **Evaluation:** held-out evaluation with replicas, t-based and bootstrap confidence intervals, timing and plots; optimiser hyperparameter tuning.
+- **Model check:** cross-validation on unseen settings before design, with a warning when the surrogate is too weak to trust (`espinid.validation`).
 - **Interfaces:** a Python API (`espinid.design`), a command-line tool (`espinid train`, `espinid design`) and JSON-configurable pipelines.
 
 ## Installation
@@ -40,6 +41,8 @@ espinid design --model pva_model.joblib --target 250 \
     --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
     --objective ROBUST --n-recipes 5 --out recipes.csv
 ```
+
+`espinid train` first checks whether the model can predict settings it has not seen. It runs 5-fold cross-validation, keeping replicate runs of the same settings in one fold, and prints R² and MAE. Below R² = 0.5 (`--min-r2`) it warns that designed recipes are not trustworthy, and `espinid design` repeats the warning; `--strict` makes training fail instead. On `data/dev.csv` the check gives R² = 0.89.
 
 ### Python
 
@@ -87,6 +90,7 @@ python scripts/make_split.py       # the development/test split of the original 
 | Optimiser hyperparameter tuning | `cd paper/pso && python pso_parameter_tuning.py` (likewise for the others) |
 | EDA, regressor benchmark, SHAP | notebooks in `paper/` (needs the `[analysis]` extra) |
 | Parameter-recovery study | `python paper/extension/recovery_study.py && python paper/extension/analyze_recovery.py` |
+| Screening the data release for further datasets | `python paper/extension/screen_datasets.py` |
 | Worked example and figures | `python paper/extension/worked_example.py && python paper/extension/make_figures.py` |
 
 The code as published with the original article is tagged [`v1.0.0`](https://github.com/taltechloc/cogni-e-spin-inverse-design/tree/v1.0.0). See [`CHANGELOG.md`](CHANGELOG.md) for later corrections, which change some of the optimiser results.

@@ -1,0 +1,10 @@
+polymer,doi,n_rows,n_settings,diameter_min,diameter_max,status,r2,mae,baseline_mae,n_splits
+PVA,10.1007/s11814-009-0309-1,96,96,196.05,342.45,reliable,0.9212255167713335,8.105723242759701,28.783418703007516,5.0
+PVDF,10.1007/BF03218855,55,6,484.0,710.0,excluded: constant concentration,,,,
+PVP,10.1016/j.compositesb.2019.01.094,46,22,83.0,13080.0,unreliable (R2 < 0.5),0.06508741360573023,1547.9801428012229,2002.1305000652824,5.0
+PVDF,10.1016/j.memsci.2013.01.023,46,6,136.6,1300.0,"excluded: constant distance, flow_rate",,,,
+PVA,10.1016/j.ijpharm.2026.127663,45,41,139.4465,207.575,unreliable (R2 < 0.5),-0.08812849482764729,11.196354599473747,11.189525308641976,5.0
+PVDF,10.1177/00219983221144696,44,3,96.5,888.1,"excluded: constant distance, voltage, flow_rate",,,,
+PVP,10.1007/s12221-015-5263-4,38,15,88.0,2661.0,excluded: constant flow_rate,,,,
+PVA,10.3390/polym18162018,31,19,198.8647,228.7215,excluded: constant concentration,,,,
+PCL,10.1007/s00521-017-2996-6,30,13,12.0,485.0,excluded: constant flow_rate,,,,

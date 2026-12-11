@@ -36,6 +36,7 @@ class ModelBundle:
     bounds: List[Tuple[float, float]]
     reference_X: Optional[np.ndarray] = None
     versions: dict = field(default_factory=dict)
+    validation: Optional[dict] = None  # cross-validation report from espinid.validation
 
     @classmethod
     def from_training_data(cls, model, X: pd.DataFrame, y: pd.Series):
@@ -64,6 +65,8 @@ class ModelBundle:
         bundle = joblib.load(path)
         if not isinstance(bundle, ModelBundle):
             raise TypeError(f"{path} does not contain a ModelBundle")
+        if not hasattr(bundle, "validation"):  # bundles saved before the field existed
+            bundle.validation = None
         if warn:
             import warnings
 
