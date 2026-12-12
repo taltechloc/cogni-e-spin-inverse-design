@@ -1,6 +1,6 @@
 import joblib
 
-from espinid.evaluation.tuning import run_hyperparameter_tuning
+from cogniespinid.evaluation.tuning import run_hyperparameter_tuning
 
 if __name__ == "__main__":
     surrogate_model = joblib.load("../saved_models/XGBoost_model.pkl")  # path to your saved model

@@ -1,9 +1,9 @@
 import datetime
 import json
 import os
-from espinid.dataset import Dataset
-from espinid.models.model_type import ModelType
-from espinid.pipeline_factory import PipelineFactory
+from cogniespinid.dataset import Dataset
+from cogniespinid.models.model_type import ModelType
+from cogniespinid.pipeline_factory import PipelineFactory
 
 
 def _train_surrogate_model(X, y, model_def):

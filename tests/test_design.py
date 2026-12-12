@@ -4,13 +4,13 @@ import pytest
 from conftest import BOUNDS, LinearSurrogate
 from sklearn.linear_model import LinearRegression
 
-from espinid.bundle import ModelBundle
-from espinid.cli import main as cli_main
-from espinid.design import design, select_diverse
-from espinid.models.ensemble import BootstrapEnsemble
-from espinid.objective.recording_objective import RecordingObjective
-from espinid.objective.robust_objective import RobustObjective
-from espinid.objective.surrogate_objective import SurrogateObjective
+from cogniespinid.bundle import ModelBundle
+from cogniespinid.cli import main as cli_main
+from cogniespinid.design import design, select_diverse
+from cogniespinid.models.ensemble import BootstrapEnsemble
+from cogniespinid.objective.recording_objective import RecordingObjective
+from cogniespinid.objective.robust_objective import RobustObjective
+from cogniespinid.objective.surrogate_objective import SurrogateObjective
 
 NAMES = ["concentration", "distance", "voltage", "flow_rate"]
 BOUNDS_DICT = dict(zip(NAMES, BOUNDS))

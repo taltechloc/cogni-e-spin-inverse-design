@@ -36,7 +36,7 @@ class ModelBundle:
     bounds: List[Tuple[float, float]]
     reference_X: Optional[np.ndarray] = None
     versions: dict = field(default_factory=dict)
-    validation: Optional[dict] = None  # cross-validation report from espinid.validation
+    validation: Optional[dict] = None  # cross-validation report from cogniespinid.validation
 
     @classmethod
     def from_training_data(cls, model, X: pd.DataFrame, y: pd.Series):
@@ -50,7 +50,7 @@ class ModelBundle:
 
     def save(self, path):
         self.versions = {
-            "espinid": _version("espinid"),
+            "cogni-e-spinid": _version("cogni-e-spinid"),
             "scikit-learn": _version("scikit-learn"),
             "xgboost": _version("xgboost"),
             "numpy": _version("numpy"),

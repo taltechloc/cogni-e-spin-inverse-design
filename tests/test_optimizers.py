@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 from conftest import BOUNDS, OPTIMIZER_CONFIGS, pipeline_definition
 
-from espinid.objective.surrogate_objective import SurrogateObjective
-from espinid.pipeline_factory import PipelineFactory
+from cogniespinid.objective.surrogate_objective import SurrogateObjective
+from cogniespinid.pipeline_factory import PipelineFactory
 
 ALL_OPTIMIZERS = sorted(OPTIMIZER_CONFIGS)
 X_DUMMY = pd.DataFrame(np.array(BOUNDS).T, columns=["concentration", "distance", "voltage", "flow_rate"])

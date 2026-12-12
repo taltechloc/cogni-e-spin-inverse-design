@@ -59,7 +59,7 @@ def worked_example():
 
     for i, row in rec.iterrows():
         ax1.plot(xs, norm(row), color=BLUE, lw=1.6, marker="o", ms=4.5, alpha=0.9,
-                 label="eSpinID recipe set (5 recipes)" if i == 0 else None, zorder=2)
+                 label="Cogni-e-SpinID recipe set (5 recipes)" if i == 0 else None, zorder=2)
     for _, row in orig.iterrows():
         ax1.plot(xs, norm(row), color=ORANGE, lw=2.0, marker="s", ms=5, ls="--",
                  label="single PSO answer (original workflow)", zorder=3)

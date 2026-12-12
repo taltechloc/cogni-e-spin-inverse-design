@@ -1,6 +1,6 @@
 import joblib
 
-from espinid.evaluation.evaluator import run_evaluation
+from cogniespinid.evaluation.evaluator import run_evaluation
 
 
 if __name__ == "__main__":

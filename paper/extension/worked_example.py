@@ -1,7 +1,7 @@
 """Worked example: recipes for 250 nm PVA fibres with the solution fixed at 10 wt%.
 
 Compares the single answer of the original workflow (PSO on the saved XGBoost surrogate)
-with eSpinID's set of distinct, uncertainty-aware recipes (bootstrap ensemble, ROBUST
+with Cogni-e-SpinID's set of distinct, uncertainty-aware recipes (bootstrap ensemble, ROBUST
 objective) under instrument resolutions of 0.5 cm, 0.5 kV and 0.05 mL/h.
 
 Usage (from the repository root, after `python scripts/make_split.py`):
@@ -16,8 +16,8 @@ import joblib
 import pandas as pd
 from xgboost import XGBRegressor
 
-from espinid.design import design
-from espinid.models.ensemble import BootstrapEnsemble
+from cogniespinid.design import design
+from cogniespinid.models.ensemble import BootstrapEnsemble
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "results"
@@ -44,7 +44,7 @@ def main():
     recipes = design(ensemble, TARGET, X, fixed=FIXED, steps=STEPS, optimizer="PSO", objective="ROBUST",
                      objective_params={"uncertainty_weight": 1.0, "domain_weight": 100.0},
                      reference_X=X.values, n_recipes=5, tolerance=5.0, n_restarts=5, seed=0)
-    recipes.insert(0, "method", "eSpinID recipe set (ROBUST)")
+    recipes.insert(0, "method", "Cogni-e-SpinID recipe set (ROBUST)")
     print(f"{recipes.attrs['n_within_tolerance']} of {recipes.attrs['n_evaluated']} evaluated candidates "
           f"within ±{recipes.attrs['tolerance']} nm")
 

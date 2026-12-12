@@ -7,8 +7,8 @@ from datetime import datetime
 import numpy as np
 from sklearn.metrics import r2_score
 
-from espinid.dataset import Dataset
-from espinid.pipeline_factory import PipelineFactory
+from cogniespinid.dataset import Dataset
+from cogniespinid.pipeline_factory import PipelineFactory
 
 
 def mean_std_string(values):

@@ -1,13 +1,13 @@
 # optimizers/optimizer_type.py
 from enum import Enum
 
-from espinid.optimizers.bayesian_optimizer import BayesianOptimizer
-from espinid.optimizers.differential_evolution_optimizer import DifferentialEvolutionOptimizer
-from espinid.optimizers.genetic_algorithm_optimizer import GeneticAlgorithmOptimizer
-from espinid.optimizers.grid_search_optimizer import GridSearchOptimizer
-from espinid.optimizers.particle_swarm_optimizer import ParticleSwarmOptimizer
-from espinid.optimizers.random_search_optimizer import RandomSearchOptimizer
-from espinid.optimizers.simulated_annealing_optimizer import SimulatedAnnealingOptimizer
+from cogniespinid.optimizers.bayesian_optimizer import BayesianOptimizer
+from cogniespinid.optimizers.differential_evolution_optimizer import DifferentialEvolutionOptimizer
+from cogniespinid.optimizers.genetic_algorithm_optimizer import GeneticAlgorithmOptimizer
+from cogniespinid.optimizers.grid_search_optimizer import GridSearchOptimizer
+from cogniespinid.optimizers.particle_swarm_optimizer import ParticleSwarmOptimizer
+from cogniespinid.optimizers.random_search_optimizer import RandomSearchOptimizer
+from cogniespinid.optimizers.simulated_annealing_optimizer import SimulatedAnnealingOptimizer
 
 
 class OptimizerTypeError(Exception):

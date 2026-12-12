@@ -26,7 +26,7 @@ import pandas as pd
 API = "https://api.electrospinning-data.org/cache/download"
 ZIABARI_DOI = "10.1007/s11814-009-0309-1"
 
-# platform column -> eSpinID feature name (README "Required Format")
+# platform column -> Cogni-e-SpinID feature name (README "Required Format")
 MODEL_COLUMNS = {
     "concentration": "concentration",            # wt%
     "tip_collector_distance_cm": "distance",     # cm
@@ -38,7 +38,7 @@ EXPECTED_ROWS = 96
 
 
 def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "eSpinID-data-fetch"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Cogni-e-SpinID-data-fetch"})
     with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read()
 

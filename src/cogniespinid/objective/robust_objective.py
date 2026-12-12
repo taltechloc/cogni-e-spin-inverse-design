@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.spatial import cKDTree
 
-from espinid.objective.base_objective import BaseObjective
+from cogniespinid.objective.base_objective import BaseObjective
 
 
 class RobustObjective(BaseObjective):

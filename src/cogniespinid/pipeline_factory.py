@@ -1,8 +1,8 @@
 # pipeline_factory.py
 
-from espinid.objective.objective_type import ObjectiveType
-from espinid.optimizers.optimizer_type import OptimizerType
-from espinid.pipeline import Pipeline
+from cogniespinid.objective.objective_type import ObjectiveType
+from cogniespinid.optimizers.optimizer_type import OptimizerType
+from cogniespinid.pipeline import Pipeline
 
 
 class PipelineFactory:

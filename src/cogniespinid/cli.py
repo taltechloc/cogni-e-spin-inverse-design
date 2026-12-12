@@ -1,12 +1,12 @@
 # cli.py
-"""Command-line interface: `espinid train` and `espinid design`."""
+"""Command-line interface: `cogniespinid train` and `cogniespinid design`."""
 
 import argparse
 import sys
 
 import pandas as pd
 
-from espinid.validation import MIN_R2
+from cogniespinid.validation import MIN_R2
 
 XGB_DEFAULTS = {"n_estimators": 200, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8,
                 "colsample_bytree": 1.0, "random_state": 42}
@@ -25,9 +25,9 @@ def _key_values(items, kind):
 def cmd_train(args):
     from xgboost import XGBRegressor
 
-    from espinid.bundle import ModelBundle
-    from espinid.models.ensemble import BootstrapEnsemble
-    from espinid.validation import cross_validate, describe, is_reliable
+    from cogniespinid.bundle import ModelBundle
+    from cogniespinid.models.ensemble import BootstrapEnsemble
+    from cogniespinid.validation import cross_validate, describe, is_reliable
 
     df = pd.read_csv(args.data)
     if args.target not in df.columns:
@@ -51,9 +51,9 @@ def cmd_train(args):
 
 
 def cmd_design(args):
-    from espinid.bundle import ModelBundle
-    from espinid.design import design
-    from espinid.validation import MIN_R2, is_reliable
+    from cogniespinid.bundle import ModelBundle
+    from cogniespinid.design import design
+    from cogniespinid.validation import MIN_R2, is_reliable
 
     bundle = ModelBundle.load(args.model)
     report = bundle.validation
@@ -90,7 +90,7 @@ def cmd_design(args):
 
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="espinid", description="Inverse design of electrospinning process parameters.")
+    p = argparse.ArgumentParser(prog="cogniespinid", description="Inverse design of electrospinning process parameters.")
     sub = p.add_subparsers(dest="command", required=True)
 
     t = sub.add_parser("train", help="train an XGBoost surrogate (or bootstrap ensemble) from a CSV file")
@@ -107,7 +107,7 @@ def build_parser():
     t.set_defaults(func=cmd_train)
 
     d = sub.add_parser("design", help="find distinct recipes for a target output")
-    d.add_argument("--model", required=True, help="model bundle from `espinid train`")
+    d.add_argument("--model", required=True, help="model bundle from `cogniespinid train`")
     d.add_argument("--target", type=float, required=True, help="target output, e.g. diameter in nm")
     d.add_argument("--fix", nargs="*", metavar="NAME=VALUE", help="hold parameters fixed")
     d.add_argument("--step", nargs="*", metavar="NAME=STEP", help="instrument resolution per parameter")

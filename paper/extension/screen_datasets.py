@@ -10,8 +10,8 @@ Two kinds of candidate dataset are screened:
     pooled         all qualifying records of one polymer, across studies, at least MIN_ROWS
 
 A candidate is excluded if one of the four inputs is constant. Otherwise the default
-eSpinID surrogate (20-member bootstrap ensemble of XGBoost models) is cross-validated on
-unseen settings exactly as `espinid train` does (replicates kept in one fold). Pooled
+Cogni-e-SpinID surrogate (20-member bootstrap ensemble of XGBoost models) is cross-validated on
+unseen settings exactly as `cogniespinid train` does (replicates kept in one fold). Pooled
 datasets are also tested on unseen studies (leave one study out, for studies with at least
 5 records), which shows whether the model transfers to a laboratory it has not seen, and
 with ordinary random 5-fold splits (mean of three shuffles). Random splits can place a
@@ -31,9 +31,9 @@ import numpy as np
 import pandas as pd
 from xgboost import XGBRegressor
 
-from espinid.cli import XGB_DEFAULTS
-from espinid.models.ensemble import BootstrapEnsemble
-from espinid.validation import MIN_R2, cross_validate
+from cogniespinid.cli import XGB_DEFAULTS
+from cogniespinid.models.ensemble import BootstrapEnsemble
+from cogniespinid.validation import MIN_R2, cross_validate
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]

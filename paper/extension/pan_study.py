@@ -5,7 +5,7 @@ complete process parameters and fibre diameter (selection as in screen_datasets.
 only other PAN study in the release reports PAN/ZnO composite fibres with concentration
 in mg/mL and is therefore not pooled).
 
-1. Model check: cross-validation on unseen settings (as `espinid train`), on unseen
+1. Model check: cross-validation on unseen settings (as `cogniespinid train`), on unseen
    studies, and without the one study that collected fibres over an ethanol bath.
 2. Parameter recovery: grouped 5-fold split by setting. For every held-out record the
    measured diameter is the target; recipes are designed from a model trained on the
@@ -32,10 +32,10 @@ from screen_datasets import INPUTS, leave_study_out_r2, qualifying_records
 from sklearn.model_selection import GroupKFold
 from xgboost import XGBRegressor
 
-from espinid.cli import XGB_DEFAULTS
-from espinid.design import design
-from espinid.models.ensemble import BootstrapEnsemble
-from espinid.validation import _setting_groups, cross_validate
+from cogniespinid.cli import XGB_DEFAULTS
+from cogniespinid.design import design
+from cogniespinid.models.ensemble import BootstrapEnsemble
+from cogniespinid.validation import _setting_groups, cross_validate
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results"

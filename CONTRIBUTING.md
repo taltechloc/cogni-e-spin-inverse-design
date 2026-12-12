@@ -1,10 +1,10 @@
-# Contributing to eSpinID
+# Contributing to Cogni-e-SpinID
 
-Thank you for your interest in improving eSpinID.
+Thank you for your interest in improving Cogni-e-SpinID.
 
 ## Reporting problems
 
-Open an issue on GitHub. Include what you ran, what you expected, what happened, and your versions of Python, eSpinID, scikit-learn and XGBoost.
+Open an issue on GitHub. Include what you ran, what you expected, what happened, and your versions of Python, Cogni-e-SpinID, scikit-learn and XGBoost.
 
 ## Development setup
 
@@ -23,10 +23,10 @@ ruff check src tests scripts
 - Use NumPy-style docstrings for public functions and classes.
 - Record user-visible changes in `CHANGELOG.md` under *Unreleased*.
 
-## Extending eSpinID
+## Extending Cogni-e-SpinID
 
-- **New optimizer:** subclass `espinid.optimizers.base_optimizer.BaseOptimizer`. Draw random numbers from `self.rng`, score candidates with `self.objective.evaluate` / `evaluate_many`, return an `OptimizationResult`, and register the class in `OptimizerType`.
-- **New objective:** subclass `espinid.objective.base_objective.BaseObjective`, implement `predict_many` and `evaluate_many`, and register it in `ObjectiveType`.
+- **New optimizer:** subclass `cogniespinid.optimizers.base_optimizer.BaseOptimizer`. Draw random numbers from `self.rng`, score candidates with `self.objective.evaluate` / `evaluate_many`, return an `OptimizationResult`, and register the class in `OptimizerType`.
+- **New objective:** subclass `cogniespinid.objective.base_objective.BaseObjective`, implement `predict_many` and `evaluate_many`, and register it in `ObjectiveType`.
 - **New surrogate:** any object with `predict(X)` works. Add `predict_dist(X)` returning (mean, std) to enable uncertainty-aware design.
 
 ## Data contributions

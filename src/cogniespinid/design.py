@@ -6,9 +6,9 @@ import copy
 import numpy as np
 import pandas as pd
 
-from espinid.objective.objective_type import ObjectiveType
-from espinid.objective.recording_objective import RecordingObjective
-from espinid.optimizers.optimizer_type import OptimizerType
+from cogniespinid.objective.objective_type import ObjectiveType
+from cogniespinid.objective.recording_objective import RecordingObjective
+from cogniespinid.optimizers.optimizer_type import OptimizerType
 
 # Settings tuned in the original study (paper/*/eval_config.json).
 DEFAULT_OPTIMIZER_PARAMS = {
@@ -183,7 +183,7 @@ def design(
         sd = np.full(len(picked), np.nan)
 
     if ref is not None:
-        from espinid.objective.robust_objective import RobustObjective
+        from cogniespinid.objective.robust_objective import RobustObjective
 
         dist = RobustObjective(model, reference_X=ref, boundaries=boundaries).domain_distance(X[picked])
     else:

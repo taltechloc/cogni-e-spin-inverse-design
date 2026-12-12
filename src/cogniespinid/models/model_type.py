@@ -1,7 +1,7 @@
 # models/model_type.py
 from enum import Enum
 
-from espinid.models.xgboost import XGBoostSurrogate
+from cogniespinid.models.xgboost import XGBoostSurrogate
 
 
 class ModelTypeError(Exception):

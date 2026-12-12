@@ -5,8 +5,8 @@ from math import prod
 
 import numpy as np
 
-from espinid.optimizers.base_optimizer import BaseOptimizer
-from espinid.optimizers.optimization_result import OptimizationResult
+from cogniespinid.optimizers.base_optimizer import BaseOptimizer
+from cogniespinid.optimizers.optimization_result import OptimizationResult
 
 GridSearchConfig = {
     "optimizer_type": "GridSearch",

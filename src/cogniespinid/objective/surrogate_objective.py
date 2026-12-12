@@ -1,7 +1,7 @@
 # objective/surrogate_objective.py
 import numpy as np
 
-from espinid.objective.base_objective import BaseObjective
+from cogniespinid.objective.base_objective import BaseObjective
 
 
 class SurrogateObjective(BaseObjective):

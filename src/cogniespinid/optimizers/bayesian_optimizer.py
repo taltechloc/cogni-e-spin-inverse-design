@@ -7,8 +7,8 @@ from sklearn.gaussian_process.kernels import RBF, WhiteKernel
 from sklearn.gaussian_process.kernels import ConstantKernel as C
 from threadpoolctl import threadpool_limits
 
-from espinid.optimizers.base_optimizer import BaseOptimizer
-from espinid.optimizers.optimization_result import OptimizationResult
+from cogniespinid.optimizers.base_optimizer import BaseOptimizer
+from cogniespinid.optimizers.optimization_result import OptimizationResult
 
 BOConfig = {
     "n_init": None,

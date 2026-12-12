@@ -6,9 +6,9 @@ from conftest import BOUNDS, LinearSurrogate
 from sklearn.linear_model import LinearRegression
 from sklearn.neighbors import KNeighborsRegressor
 
-from espinid.bundle import ModelBundle
-from espinid.cli import main as cli_main
-from espinid.validation import cross_validate, describe, is_reliable, warn_if_unreliable
+from cogniespinid.bundle import ModelBundle
+from cogniespinid.cli import main as cli_main
+from cogniespinid.validation import cross_validate, describe, is_reliable, warn_if_unreliable
 
 NAMES = ["concentration", "distance", "voltage", "flow_rate"]
 

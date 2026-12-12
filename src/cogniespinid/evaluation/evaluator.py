@@ -1,4 +1,4 @@
-# espinid/evaluation/evaluator.py
+# cogniespinid/evaluation/evaluator.py
 import copy
 import json
 import os
@@ -15,9 +15,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 matplotlib.use("Agg")  # safe backend for headless servers
 import matplotlib.pyplot as plt
 
-from espinid.dataset import Dataset
-from espinid.pipeline_factory import PipelineFactory
-from espinid.utils.plot_utils import plot_target_vs_prediction
+from cogniespinid.dataset import Dataset
+from cogniespinid.pipeline_factory import PipelineFactory
+from cogniespinid.utils.plot_utils import plot_target_vs_prediction
 
 
 # -------------------------

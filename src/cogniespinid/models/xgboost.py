@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from xgboost import XGBRegressor
 
-from espinid.models.base_model import BaseModel
+from cogniespinid.models.base_model import BaseModel
 
 
 @dataclass

@@ -1,11 +1,11 @@
-# eSpinID: inverse design of electrospinning process parameters
+# Cogni-e-SpinID: inverse design of electrospinning process parameters
 
 [![CI](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml/badge.svg)](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**eSpinID** (**E**lectro**Spin**ning **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target.
+**Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target. It is part of the Cogni-e-Spin family of open electrospinning resources, together with the Cogni-e-SpinDB dataset and the [electrospinning-data.org](https://electrospinning-data.org) platform, from which it reads its data.
 
-Several different settings usually give the same diameter. So eSpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, an uncertainty estimate and its distance from the training data. Lab constraints are supported directly: you can fix a parameter (for example, a solution that is already prepared) or set instrument resolution (for example, 0.5 kV steps).
+Several different settings usually give the same diameter. So Cogni-e-SpinID returns a **ranked set of distinct recipes**, not a single point. Each recipe comes with its predicted diameter, an uncertainty estimate and its distance from the training data. Lab constraints are supported directly: you can fix a parameter (for example, a solution that is already prepared) or set instrument resolution (for example, 0.5 kV steps).
 
 ## Features
 
@@ -15,8 +15,8 @@ Several different settings usually give the same diameter. So eSpinID returns a 
 - **Recipe sets:** every candidate evaluated is archived. Recipes within a tolerance of the target are kept, and the most mutually different ones are returned.
 - **Constraints:** fixed parameters and per-parameter step sizes.
 - **Evaluation:** held-out evaluation with replicas, t-based and bootstrap confidence intervals, timing and plots; optimiser hyperparameter tuning.
-- **Model check:** cross-validation on unseen settings before design, with a warning when the surrogate is too weak to trust (`espinid.validation`).
-- **Interfaces:** a Python API (`espinid.design`), a command-line tool (`espinid train`, `espinid design`) and JSON-configurable pipelines.
+- **Model check:** cross-validation on unseen settings before design, with a warning when the surrogate is too weak to trust (`cogniespinid.validation`).
+- **Interfaces:** a Python API (`cogniespinid.design`), a command-line tool (`cogniespinid train`, `cogniespinid design`) and JSON-configurable pipelines.
 
 ## Installation
 
@@ -25,7 +25,7 @@ Python 3.10 or newer is required.
 ```bash
 git clone https://github.com/taltechloc/cogni-e-spin-inverse-design.git
 cd cogni-e-spin-inverse-design
-pip install -e .                # core package (import name: espinid)
+pip install -e .                # core package: distribution cogni-e-spinid, import name cogniespinid
 pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
 pip install -e ".[dev]"         # optional: pytest and ruff
 ```
@@ -36,20 +36,20 @@ pip install -e ".[dev]"         # optional: pytest and ruff
 
 ```bash
 python scripts/make_split.py                                    # data/dev.csv and data/test.csv
-espinid train --data data/dev.csv --out pva_model.joblib        # bootstrap ensemble of 20 XGBoost models
-espinid design --model pva_model.joblib --target 250 \
+cogniespinid train --data data/dev.csv --out pva_model.joblib        # bootstrap ensemble of 20 XGBoost models
+cogniespinid design --model pva_model.joblib --target 250 \
     --fix concentration=10 --step distance=0.5 voltage=0.5 flow_rate=0.05 \
     --objective ROBUST --n-recipes 5 --out recipes.csv
 ```
 
-`espinid train` first checks whether the model can predict settings it has not seen. It runs 5-fold cross-validation, keeping replicate runs of the same settings in one fold, and prints R² and MAE. Below R² = 0.5 (`--min-r2`) it warns that designed recipes are not trustworthy, and `espinid design` repeats the warning; `--strict` makes training fail instead. On `data/dev.csv` the check gives R² = 0.89.
+`cogniespinid train` first checks whether the model can predict settings it has not seen. It runs 5-fold cross-validation, keeping replicate runs of the same settings in one fold, and prints R² and MAE. Below R² = 0.5 (`--min-r2`) it warns that designed recipes are not trustworthy, and `cogniespinid design` repeats the warning; `--strict` makes training fail instead. On `data/dev.csv` the check gives R² = 0.89.
 
 ### Python
 
 ```python
 import pandas as pd
 from xgboost import XGBRegressor
-from espinid import BootstrapEnsemble, design
+from cogniespinid import BootstrapEnsemble, design
 
 dev = pd.read_csv("data/dev.csv")
 X, y = dev.drop(columns="diameter"), dev["diameter"]
@@ -99,7 +99,7 @@ The code as published with the original article is tagged [`v1.0.0`](https://git
 ## Project layout
 
 ```
-src/espinid/        the package: models, objectives, optimizers, design API, CLI, evaluation
+src/cogniespinid/        the package: models, objectives, optimizers, design API, CLI, evaluation
 data/               dataset and attribution
 scripts/            data download and train/test split
 paper/              scripts, configs, results and notebooks of the studies
@@ -108,7 +108,7 @@ tests/              pytest suite
 
 ## Citation
 
-If you use eSpinID, please cite:
+If you use Cogni-e-SpinID, please cite:
 
 Mahdian, M., Ender, F. & Pardy, T. A surrogate-based inverse design framework for targeted diameter control of electrospun nanofibers. *Scientific Reports* 16, 11034 (2026). https://doi.org/10.1038/s41598-026-40692-3
 

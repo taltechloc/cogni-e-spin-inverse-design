@@ -3,12 +3,12 @@
 ## [Unreleased] (1.1.0)
 
 ### Added
-- `espinid.design()`: multi-start inverse design that returns a ranked set of distinct recipes within a tolerance of the target, instead of a single point.
+- `cogniespinid.design()`: multi-start inverse design that returns a ranked set of distinct recipes within a tolerance of the target, instead of a single point.
 - Fixed parameters and instrument step sizes as design constraints.
 - `BootstrapEnsemble` (predictive uncertainty for any scikit-learn-compatible regressor) and `RobustObjective` (squared error plus variance and distance-to-data penalties).
 - `ModelBundle`: a trained model saved with its feature names, bounds, training inputs and package versions.
-- Command-line interface: `espinid train`, `espinid design`.
-- `espinid.validation`: cross-validation on unseen settings (replicates kept in one fold). `espinid train` runs it by default, stores the report in the model bundle and warns below R² = 0.5; `espinid design` repeats the warning; `--strict` makes training fail.
+- Command-line interface: `cogniespinid train`, `cogniespinid design`.
+- `cogniespinid.validation`: cross-validation on unseen settings (replicates kept in one fold). `cogniespinid train` runs it by default, stores the report in the model bundle and warns below R² = 0.5; `cogniespinid design` repeats the warning; `--strict` makes training fail.
 - `paper/extension/screen_datasets.py`: screens the data release for datasets suitable for four-parameter design, single studies and polymers pooled across studies (concentration in wt%), including a leave-one-study-out test.
 - `paper/extension/pan_study.py`: model check, parameter recovery and a worked example on polyacrylonitrile pooled from four studies.
 - Dataset from electrospinning-data.org (release v5, CC BY 4.0), with `scripts/fetch_esd_data.py` and `scripts/make_split.py`; the split reproduces the original held-out set exactly.
@@ -16,7 +16,8 @@
 - pytest suite, GitHub Actions CI, ruff, `CITATION.cff`, `paper/run_all.py`.
 
 ### Changed
-- Installable `src/` layout with `pyproject.toml`; the import name is now `espinid`. Study scripts, configs and results moved to `paper/`.
+- Renamed to **Cogni-e-SpinID**, in line with the Cogni-e-Spin family (Cogni-e-SpinDB, electrospinning-data.org): install `cogni-e-spinid`, import `cogniespinid`, command `cogniespinid`. Version 1.0.0 was installed from source as `eSpinID` (import name `eSpinID`).
+- Installable `src/` layout with `pyproject.toml`. Study scripts, configs and results moved to `paper/`.
 - All optimizers score candidates through the objective, in batches. PSO evaluation is about 8× faster.
 - Bayesian optimisation and the evaluator use a single thread for their small numerical kernels. On multi-core machines this was 30–60× slower than necessary.
 

@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from conftest import OPTIMIZER_CONFIGS
 
-from espinid.evaluation.evaluator import run_evaluation
+from cogniespinid.evaluation.evaluator import run_evaluation
 
 COLUMNS = ["concentration", "distance", "voltage", "flow_rate"]
 

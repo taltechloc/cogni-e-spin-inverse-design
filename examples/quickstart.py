@@ -1,4 +1,4 @@
-"""eSpinID quick start: recipes for 250 nm PVA fibres.
+"""Cogni-e-SpinID quick start: recipes for 250 nm PVA fibres.
 
 Run from the repository root after `python scripts/make_split.py`:
     python examples/quickstart.py
@@ -7,7 +7,7 @@ Run from the repository root after `python scripts/make_split.py`:
 import pandas as pd
 from xgboost import XGBRegressor
 
-from espinid import BootstrapEnsemble, design
+from cogniespinid import BootstrapEnsemble, design
 
 dev = pd.read_csv("data/dev.csv")
 X, y = dev.drop(columns="diameter"), dev["diameter"]

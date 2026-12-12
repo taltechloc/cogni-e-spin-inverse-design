@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 import numpy as np
 from matplotlib import pyplot as plt
 
-from espinid.optimizers.optimization_result import OptimizationResult
+from cogniespinid.optimizers.optimization_result import OptimizationResult
 
 
 class BaseOptimizer(ABC):

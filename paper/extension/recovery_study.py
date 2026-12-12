@@ -1,7 +1,7 @@
 """Parameter-recovery study on the 20 held-out experiments.
 
 For every held-out experiment the measured diameter is used as the design target, and
-eSpinID is asked for a set of recipes. Because the experiment's real process parameters
+Cogni-e-SpinID is asked for a set of recipes. Because the experiment's real process parameters
 are known, we can measure how close the proposed recipes come to a recipe that is known
 to produce that diameter, beyond the usual check of how well the surrogate's prediction
 matches the target.
@@ -34,8 +34,8 @@ import numpy as np
 import pandas as pd
 from xgboost import XGBRegressor
 
-from espinid.design import design
-from espinid.models.ensemble import BootstrapEnsemble
+from cogniespinid.design import design
+from cogniespinid.models.ensemble import BootstrapEnsemble
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "results"

@@ -1,8 +1,8 @@
 # objective/objective_type.py
 from enum import Enum
 
-from espinid.objective.robust_objective import RobustObjective
-from espinid.objective.surrogate_objective import SurrogateObjective
+from cogniespinid.objective.robust_objective import RobustObjective
+from cogniespinid.objective.surrogate_objective import SurrogateObjective
 
 
 class ObjectiveTypeError(Exception):

@@ -1,7 +1,7 @@
 # models/base_model.py
 from abc import ABC, abstractmethod
 
-from espinid.utils.metrics import regression_metrics
+from cogniespinid.utils.metrics import regression_metrics
 
 
 class BaseModel(ABC):
