@@ -1,4 +1,6 @@
 # models/ensemble.py
+"""Bootstrap ensemble that adds a predictive spread to any scikit-learn-compatible regressor."""
+
 import numpy as np
 from sklearn.base import clone
 
@@ -30,6 +32,7 @@ class BootstrapEnsemble:
         self.members_ = []
 
     def fit(self, X, y):
+        """Fit ``n_members`` clones of the base estimator on bootstrap resamples of (X, y); returns self."""
         X = np.asarray(X, dtype=float)
         y = np.asarray(y, dtype=float)
         rng = np.random.default_rng(self.seed)

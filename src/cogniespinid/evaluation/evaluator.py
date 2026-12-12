@@ -225,6 +225,21 @@ def run_evaluation(
     n_bootstrap: int = 1000,
     bootstrap_seed: int = 12345,
 ):
+    """
+    Held-out evaluation of one optimizer, as in the original study.
+
+    For every row of the held-out ``dataset`` in the JSON config, the measured diameter is
+    used as the target and the pipeline is run ``n_replicas`` times with different seeds.
+    Search bounds come from the ``design_space`` dataset, never from the held-out rows.
+    The prediction for each found recipe is compared with the target (R², RMSE, MAE with
+    paired bootstrap confidence intervals). Logs, candidates and plots are written to a
+    time-stamped folder named after the optimizer.
+
+    Returns
+    -------
+    dict
+        ``run_folder``, the per-sample ``results`` and the ``metrics``.
+    """
     total_start = time.time()
 
     # Load config

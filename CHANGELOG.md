@@ -3,6 +3,7 @@
 ## [Unreleased] (1.1.0)
 
 ### Added
+- Sphinx documentation (user guide, CLI and API reference), built in CI and published to GitHub Pages.
 - `cogniespinid.design()`: multi-start inverse design that returns a ranked set of distinct recipes within a tolerance of the target, instead of a single point.
 - Fixed parameters and instrument step sizes as design constraints.
 - `BootstrapEnsemble` (predictive uncertainty for any scikit-learn-compatible regressor) and `RobustObjective` (squared error plus variance and distance-to-data penalties).

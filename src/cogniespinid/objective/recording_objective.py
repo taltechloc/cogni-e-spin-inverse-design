@@ -36,9 +36,11 @@ class RecordingObjective(BaseObjective):
         self.reset()
 
     def reset(self):
+        """Empty the archive of evaluated candidates."""
         self._X, self._loss = [], []
 
     def snap(self, X):
+        """Round candidates to the instrument resolution (anchored at the lower bound) and clip to the bounds."""
         X = np.asarray(X, dtype=float)
         single = X.ndim == 1
         X = np.atleast_2d(X).copy()
@@ -50,9 +52,11 @@ class RecordingObjective(BaseObjective):
         return X[0] if single else X
 
     def predict_many(self, X):
+        """Predictions of the inner objective for the snapped candidates."""
         return self.inner.predict_many(self.snap(np.atleast_2d(X)))
 
     def evaluate_many(self, X, target):
+        """Score the snapped candidates with the inner objective and add them to the archive."""
         Xs = self.snap(np.atleast_2d(X))
         loss = np.asarray(self.inner.evaluate_many(Xs, target), dtype=float)
         self._X.append(Xs)

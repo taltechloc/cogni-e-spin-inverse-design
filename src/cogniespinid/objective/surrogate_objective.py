@@ -22,10 +22,12 @@ class SurrogateObjective(BaseObjective):
         self.model = model
 
     def predict_many(self, X):
+        """Model predictions, shape (n,), for candidates X of shape (n, dim)."""
         X = np.asarray(X, dtype=float)
         if X.ndim == 1:
             X = X.reshape(1, -1)
         return np.asarray(self.model.predict(X), dtype=float).reshape(-1)
 
     def evaluate_many(self, X, target):
+        """Squared error ``(prediction - target)**2`` for each candidate."""
         return (self.predict_many(X) - target) ** 2

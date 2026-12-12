@@ -2,6 +2,11 @@
 
 
 class Pipeline:
+    """
+    An optimizer bound to its objective and search bounds, as built by
+    :class:`~cogniespinid.pipeline_factory.PipelineFactory` from a JSON definition.
+    """
+
     def __init__(self, optimizer, objective_function, boundaries):
         self.optimizer = optimizer
         self.objective_function = objective_function

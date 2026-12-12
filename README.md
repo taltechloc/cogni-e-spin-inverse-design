@@ -1,6 +1,7 @@
 # Cogni-e-SpinID: inverse design of electrospinning process parameters
 
 [![CI](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml/badge.svg)](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/ci.yml)
+[![Docs](https://github.com/taltechloc/cogni-e-spin-inverse-design/actions/workflows/docs.yml/badge.svg)](https://taltechloc.github.io/cogni-e-spin-inverse-design/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Cogni-e-SpinID** (Cogni-e-Spin **I**nverse **D**esign) answers the question *"which process settings give me fibres of a given diameter?"*. It trains a surrogate model on electrospinning experiments and then searches the process space for settings whose predicted diameter matches the target. It is part of the Cogni-e-Spin family of open electrospinning resources, together with the Cogni-e-SpinDB dataset and the [electrospinning-data.org](https://electrospinning-data.org) platform, from which it reads its data.
@@ -28,7 +29,10 @@ cd cogni-e-spin-inverse-design
 pip install -e .                # core package: distribution cogni-e-spinid, import name cogniespinid
 pip install -e ".[analysis]"    # optional: SHAP, seaborn and Jupyter for the notebooks
 pip install -e ".[dev]"         # optional: pytest and ruff
+pip install -e ".[docs]"        # optional: build the documentation
 ```
+
+**Documentation:** https://taltechloc.github.io/cogni-e-spin-inverse-design/
 
 ## Quick start
 

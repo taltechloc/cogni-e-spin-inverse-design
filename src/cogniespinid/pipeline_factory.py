@@ -6,8 +6,25 @@ from cogniespinid.pipeline import Pipeline
 
 
 class PipelineFactory:
+    """Builds a :class:`~cogniespinid.pipeline.Pipeline` from a JSON-style definition."""
+
     @staticmethod
     def create_pipeline(definition, data_x, model):
+        """
+        Create bounds, objective and optimizer from ``definition`` and return a pipeline.
+
+        Parameters
+        ----------
+        definition : dict
+            ``boundaries``: ``{"method": "minmax"}`` (from ``data_x``) or
+            ``{"method": "fixed", "values": [[min, max], ...]}``;
+            ``objective``: ``{"type": "SURROGATE"}`` or ``{"type": "ROBUST", "params": {...}}``;
+            ``optimizer``: ``{"optimizer_type": "PSO", ...}`` plus the optimizer's settings.
+        data_x : pandas.DataFrame
+            Design-space data; the bounds are derived from it.
+        model : object
+            Trained surrogate.
+        """
         # 1. Create boundaries
         boundaries = PipelineFactory._create_boundaries(
             data_x, definition.get("boundaries", {})

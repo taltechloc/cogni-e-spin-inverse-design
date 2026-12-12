@@ -40,6 +40,13 @@ class ModelBundle:
 
     @classmethod
     def from_training_data(cls, model, X: pd.DataFrame, y: pd.Series):
+        """
+        Build a bundle from a fitted model and the data it was trained on.
+
+        Feature names come from the columns of ``X``, the target name from ``y.name``,
+        the search bounds from the min/max of each column, and ``X`` is kept as the
+        reference data for the domain penalty and the reported data distance.
+        """
         return cls(
             model=model,
             feature_names=list(X.columns),
@@ -49,6 +56,7 @@ class ModelBundle:
         )
 
     def save(self, path):
+        """Record the installed package versions and write the bundle to ``path`` (joblib)."""
         self.versions = {
             "cogni-e-spinid": _version("cogni-e-spinid"),
             "scikit-learn": _version("scikit-learn"),
@@ -62,6 +70,12 @@ class ModelBundle:
 
     @staticmethod
     def load(path, warn=True):
+        """
+        Load a bundle written by :meth:`save`.
+
+        With ``warn=True`` a warning is raised when the bundle was saved with a different
+        major version of scikit-learn or XGBoost than the one installed.
+        """
         bundle = joblib.load(path)
         if not isinstance(bundle, ModelBundle):
             raise TypeError(f"{path} does not contain a ModelBundle")
@@ -79,4 +93,5 @@ class ModelBundle:
         return bundle
 
     def bounds_dict(self):
+        """Search bounds as ``{feature_name: (min, max)}``, ready for :func:`cogniespinid.design`."""
         return dict(zip(self.feature_names, self.bounds))

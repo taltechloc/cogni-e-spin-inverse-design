@@ -116,7 +116,7 @@ def build_parser():
     d.add_argument("--uncertainty-weight", type=float, default=1.0, help="ROBUST: lambda (default 1.0)")
     d.add_argument("--domain-weight", type=float, default=100.0, help="ROBUST: gamma in nm^2 (default 100)")
     d.add_argument("--n-recipes", type=int, default=5)
-    d.add_argument("--tolerance", type=float, default=None, help="max |prediction - target|")
+    d.add_argument("--tolerance", type=float, default=None, help="maximum abs(prediction - target) for a recipe")
     d.add_argument("--restarts", type=int, default=5)
     d.add_argument("--seed", type=int, default=0)
     d.add_argument("--out", help="save recipes to CSV")

@@ -41,12 +41,14 @@ dependencies = [
 [project.optional-dependencies]
 analysis = ["shap>=0.44", "seaborn>=0.13", "jupyter"]
 dev = ["pytest>=8", "ruff>=0.5"]
+docs = ["sphinx>=7.3", "furo", "myst-parser>=3", "sphinx-argparse>=0.5"]
 
 [project.scripts]
 cogniespinid = "cogniespinid.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/taltechloc/cogni-e-spin-inverse-design"
+Documentation = "https://taltechloc.github.io/cogni-e-spin-inverse-design/"
 Issues = "https://github.com/taltechloc/cogni-e-spin-inverse-design/issues"
 "Original article" = "https://doi.org/10.1038/s41598-026-40692-3"
 

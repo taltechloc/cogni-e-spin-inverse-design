@@ -127,7 +127,7 @@ def design(
     n_recipes : int
         Number of recipes to return.
     tolerance : float, optional
-        Maximum |prediction - target| for a recipe. Default: max(2 x best error, 1 % of target).
+        Maximum ``abs(prediction - target)`` for a recipe. Default: max(2 x best error, 1 % of target).
     n_restarts : int
         Independent optimizer runs.
     seed : int

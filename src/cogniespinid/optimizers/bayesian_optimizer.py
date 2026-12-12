@@ -23,14 +23,15 @@ BOConfig = {
 
 class BayesianOptimizer(BaseOptimizer):
     """
-    Bayesian optimizer for inverse design: minimizes squared error between
-    model prediction and a target value (i.e. find input x s.t. model(x) ≈ target).
+    Bayesian optimizer for inverse design: a Gaussian process models the objective's loss
+    (for example the squared error between prediction and target) and an acquisition
+    function chooses the next candidate.
 
-    Notes:
-    - We treat y = (pred - target)^2 as the objective to *minimize*.
-    - Acquisition functions (UCB, EI, PI) are implemented in the convention that
-      **larger acquisition values are better**; we therefore maximize acquisition
-      and call a local optimizer on -acquisition.
+    Notes
+    -----
+    Acquisition functions (UCB, EI, PI) follow the convention that larger values are
+    better; the acquisition is therefore maximised by running a local optimizer on its
+    negative.
     """
 
     def __init__(self, definition, objective, boundaries):

@@ -60,6 +60,7 @@ class RobustObjective(BaseObjective):
         return X.reshape(1, -1) if X.ndim == 1 else X
 
     def predict_many(self, X):
+        """Ensemble-mean predictions, shape (n,), for candidates X of shape (n, dim)."""
         return np.asarray(self.model.predict(self._as_2d(X)), dtype=float).reshape(-1)
 
     def predict_dist_many(self, X):
@@ -80,6 +81,7 @@ class RobustObjective(BaseObjective):
         return np.asarray(d, dtype=float)
 
     def evaluate_many(self, X, target):
+        """Robust loss ``(mu - target)**2 + lambda * sigma**2 + gamma * d**2`` for each candidate."""
         X = self._as_2d(X)
         mu, sd = self.predict_dist_many(X)
         loss = (mu - target) ** 2
