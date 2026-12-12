@@ -13,7 +13,10 @@ A candidate is excluded if one of the four inputs is constant. Otherwise the def
 eSpinID surrogate (20-member bootstrap ensemble of XGBoost models) is cross-validated on
 unseen settings exactly as `espinid train` does (replicates kept in one fold). Pooled
 datasets are also tested on unseen studies (leave one study out, for studies with at least
-5 records), which shows whether the model transfers to a laboratory it has not seen.
+5 records), which shows whether the model transfers to a laboratory it has not seen, and
+with ordinary random 5-fold splits (mean of three shuffles). Random splits can place a
+replicate of a test point in the training folds and therefore overstate accuracy when
+settings are repeated; the difference shows how much.
 
 Writes results/dataset_screen.csv.
 
@@ -68,6 +71,19 @@ def leave_study_out_r2(g, min_rows=5):
     return 1 - np.sum((y[ok] - pred[ok]) ** 2) / np.sum((y[ok] - y[ok].mean()) ** 2)
 
 
+def random_folds_r2(g, seeds=(0, 1, 2)):
+    from sklearn.model_selection import KFold
+
+    X, y = g[INPUTS].to_numpy(float), g["diameter"].to_numpy(float)
+    scores = []
+    for seed in seeds:
+        pred = np.empty_like(y)
+        for train, test in KFold(5, shuffle=True, random_state=seed).split(X):
+            pred[test] = model().fit(X[train], y[train]).predict(X[test])
+        scores.append(1 - np.sum((y - pred) ** 2) / np.sum((y - y.mean()) ** 2))
+    return float(np.mean(scores))
+
+
 def screen(g, kind, polymer, label):
     row = {"kind": kind, "polymer": polymer, "source": label, "n_studies": g["doi"].nunique(), "n_rows": len(g),
            "n_settings": len(g[INPUTS].drop_duplicates()),
@@ -81,6 +97,7 @@ def screen(g, kind, polymer, label):
     row.update({"r2": report["r2"], "mae": report["mae"], "baseline_mae": report["baseline_mae"]})
     if row["n_studies"] > 1:
         row["r2_unseen_study"] = leave_study_out_r2(g)
+        row["r2_random_folds"] = random_folds_r2(g)
     row["status"] = "reliable" if report["r2"] >= MIN_R2 else f"unreliable (R2 < {MIN_R2:g})"
     return row
 
