@@ -5,10 +5,13 @@ type: software
 authors:
   - given-names: Mehrab
     family-names: Mahdian
+    affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia"
   - given-names: Ferenc
     family-names: Ender
+    affiliation: "Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
   - given-names: Tamas
     family-names: Pardy
+    affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia; Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
 license: MIT
 repository-code: "https://github.com/taltechloc/cogni-e-spin-inverse-design"
 keywords:
@@ -23,10 +26,13 @@ preferred-citation:
   authors:
     - given-names: Mehrab
       family-names: Mahdian
+      affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia"
     - given-names: Ferenc
       family-names: Ender
+      affiliation: "Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
     - given-names: Tamas
       family-names: Pardy
+      affiliation: "Thomas Johann Seebeck Department of Electronics, Tallinn University of Technology, Tallinn, Estonia; Department of Electron Devices, Budapest University of Technology and Economics, Budapest, Hungary"
   journal: "Scientific Reports"
   volume: 16
   issue: 1
